@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1120 &112000000
+LightingDataAsset:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: LightingData
+  m_Lightmaps: []
+  m_LightProbes: {fileID: 25800000, guid: c16ad97f1ced5bd41b3db94ddcb3621c, type: 2}
+  m_LightmapsMode: 1
+  m_BakedAmbientProbeInLinear:
+    sh[ 0]: 0.16816136
+    sh[ 1]: -0.016593043
+    sh[ 2]: -0.011374515
+    sh[ 3]: 0.0065663564
+    sh[ 4]: 0.004985256
+    sh[ 5]: -0.008634719
+    sh[ 6]: 0.009805591
+    sh[ 7]: -0.010395381
+    sh[ 8]: 0.02343848
+    sh[ 9]: 0.21107723
+    sh[10]: 0.027016122
+    sh[11]: -0.0188789
+    sh[12]: 0.010898738
+    sh[13]: 0.008416655
+    sh[14]: -0.014578831
+    sh[15]: 0.014252199
+    sh[16]: -0.015835706
+    sh[17]: 0.033636194
+    sh[18]: 0.2902344
+    sh[19]: 0.10996403
+    sh[20]: -0.03480295
+    sh[21]: 0.020091265
+    sh[22]: 0.016305167
+    sh[23]: -0.028243555
+    sh[24]: 0.018222898
+    sh[25]: -0.023855563
+    sh[26]: 0.040903676
+  m_LightmappedRendererData: []
+  m_LightmappedRendererDataIDs: []
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_EnlightenSceneMappingRendererIDs: []
+  m_Lights:
+  - targetObject: 552
+    targetPrefab: 0
+  m_BakedLightIndices:
+  m_BakedReflectionProbeCubemaps:
+  - {fileID: 8900000, guid: 3f000edf238b067439b6438332094780, type: 3}
+  m_BakedReflectionProbes: []
+  m_EnlightenData: 556e69747946530000000006352e782e7800352e342e306232340000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenDataVersion: 112

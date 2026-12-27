@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: building4b
+  m_Rect:
+    serializedVersion: 2
+    x: 636.02673
+    y: 1743.0762
+    width: 187.93034
+    height: 165.89713
+  m_Offset: {x: 3.008079, y: 44.975323}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: 9d0eb46867a483647836c07d51351525, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: 0.515625, y: 0.296875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.4921875, y: 0.015625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.515625, y: 0.2578125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.4765625, y: -1, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.484375, y: 0.296875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.546875, y: 0.09375, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.7578125, y: -0.5703125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.7578125, y: -0.7734375, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.6640625, y: 0.0390625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.7109375, y: -0.8203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.7109375, y: -0.109375, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.6171875, y: 0.0703125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.546875, y: -1, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.53125, y: 0.0625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.5, y: 0.0390625, z: 0}
+    indices: 030001000c000e000c0001000d000c000e000b000c000d0009000c000b00080009000b000a0009000800070006000300050003000600040003000500000003000400010003000000020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 636.02673
+      y: 1743.0762
+      width: 187.93034
+      height: 165.89713
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 733, z: 128, w: 1871}

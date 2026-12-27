@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: water_corner_nw_c
+  m_Rect:
+    serializedVersion: 2
+    x: 130.00597
+    y: 356.0363
+    width: 112.994026
+    height: 79.887596
+  m_Offset: {x: -7.502984, y: 14.019918}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: b6caead47c8e4b64dab9f2326969e71a, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: 0.109375, y: 0.203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.5, y: -0.25, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.5, y: 0.203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.0234375, y: 0.171875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.15625, y: 0.0859375, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.234375, y: 0.0078125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.265625, y: -0.3828125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.3046875, y: -0.40625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.3359375, y: -0.1015625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.3671875, y: -0.421875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.3828125, y: -0.265625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.3828125, y: -0.40625, z: 0}
+    indices: 0b000a000900080009000a00070009000800050007000800060007000500010006000500040001000500030001000400000001000300020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 130.00597
+      y: 356.0363
+      width: 112.994026
+      height: 79.887596
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 179, z: 128, w: 410}

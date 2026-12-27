@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: arms_blue
+  m_Rect:
+    serializedVersion: 2
+    x: 179.02675
+    y: 610.0761
+    width: 60.946503
+    height: 23.847748
+  m_Offset: {x: -0.5000005, y: -14}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: 214d823a01c9fd1478f44aac56903442, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: -0.109375, y: 0.1953125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.1328125, y: 0.015625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.109375, y: 0.0625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.171875, y: 0.1953125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.1875, y: 0.015625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.2265625, y: 0.171875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.234375, y: 0.140625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.234375, y: 0.03125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.2421875, y: 0.1796875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.21875, y: 0.03125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.2421875, y: 0.0625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.203125, y: 0.203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.1640625, y: 0.03125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.15625, y: 0.203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.125, y: 0.1796875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.125, y: 0.046875, z: 0}
+    indices: 0f000e000c000d000c000e000b000c000d0009000c000b00080009000b000a0009000800070006000400050004000600030004000500010004000300000001000300020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 179.02675
+      y: 610.0761
+      width: 60.946503
+      height: 23.847748
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 209, z: 128, w: 608}

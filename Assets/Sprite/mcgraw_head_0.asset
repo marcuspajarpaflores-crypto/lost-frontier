@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: mcgraw_head
+  m_Rect:
+    serializedVersion: 2
+    x: 402.03876
+    y: 864.0761
+    width: 74.924965
+    height: 61.897125
+  m_Offset: {x: -1.5012332, y: -41.02469}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: 214d823a01c9fd1478f44aac56903442, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: 0.2421875, y: 0.5625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.3046875, y: 0.203125, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.3046875, y: 0.46875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.203125, y: 0.078125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.1875, y: 0.078125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.234375, y: 0.5625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.28125, y: 0.5546875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.28125, y: 0.2265625, z: 0}
+    indices: 070006000400050004000600000004000500030004000000010003000000020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 402.03876
+      y: 864.0761
+      width: 74.924965
+      height: 61.897125
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 438, z: 128, w: 854}
