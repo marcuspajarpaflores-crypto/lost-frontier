@@ -1476,6 +1476,10 @@ public class Unit : MonoBehaviour
 		}
 		for (int i = num; i > -1; i--)
 		{
+			if (!(bool)animationPath[i])
+			{
+				continue;
+			}
 			if ((bool)animationPath[i].unit || (bool)animationPath[i].building || ((bool)animationPath[i] && !animationPath[i].validMoveTarget))
 			{
 				animationPath[i] = null;
@@ -1669,6 +1673,25 @@ public class Unit : MonoBehaviour
 
 	public virtual void pathAnimation()
 	{
+		// Guard: skip any path step the unit is already standing on (e.g. the AI picked
+		// its own tile as the move target, or a step is null). Without this none of the
+		// four direction branches match, currentPathStep never increments, walkingPath
+		// stays true forever and the AI turn never completes.
+		while (currentPathStep < Extensions.get_length((Array)animationPath) && animationPath[currentPathStep] != null)
+		{
+			Vector3 stepPos = animationPath[currentPathStep].myTransform.position;
+			if (Mathf.Abs(stepPos.x - myTransform.position.x) <= 0.05f && Mathf.Abs(stepPos.z - myTransform.position.z) <= 0.05f)
+			{
+				myTransform.position = stepPos;
+				currentPathStep++;
+			}
+			else
+			{
+				break;
+			}
+		}
+		if (currentPathStep < Extensions.get_length((Array)animationPath) && animationPath[currentPathStep] != null)
+		{
 		if (!(animationPath[currentPathStep].myTransform.position.x >= myTransform.position.x - 0.05f))
 		{
 			if (facingDirection != FacingDirection.west)
@@ -1737,7 +1760,8 @@ public class Unit : MonoBehaviour
 				currentPathStep++;
 			}
 		}
-		if (!(animationPath[currentPathStep] == null))
+		}
+		if (currentPathStep < Extensions.get_length((Array)animationPath) && !(animationPath[currentPathStep] == null))
 		{
 			return;
 		}
