@@ -70,7 +70,12 @@ public class IAPDemo : MonoBehaviour, IStoreListener
 
 	public void OnInitializeFailed(InitializationFailureReason error)
 	{
-		Debug.Log("Billing failed to initialize!");
+		OnInitializeFailed(error, null);
+	}
+
+	public void OnInitializeFailed(InitializationFailureReason error, string message)
+	{
+		Debug.Log("Billing failed to initialize!" + (message == null ? "" : " " + message));
 		switch (error)
 		{
 		case InitializationFailureReason.AppNotKnown:
@@ -91,7 +96,6 @@ public class IAPDemo : MonoBehaviour, IStoreListener
 		standardPurchasingModule.useFakeStoreUIMode = FakeStoreUIMode.StandardUser;
 		ConfigurationBuilder configurationBuilder = ConfigurationBuilder.Instance(standardPurchasingModule);
 		configurationBuilder.Configure<IMicrosoftConfiguration>().useMockBillingSystem = true;
-		configurationBuilder.Configure<IGooglePlayConfiguration>().SetPublicKey("MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2O/9/H7jYjOsLFT/uSy3ZEk5KaNg1xx60RN7yWJaoQZ7qMeLy4hsVB3IpgMXgiYFiKELkBaUEkObiPDlCxcHnWVlhnzJBvTfeCPrYNVOOSJFZrXdotp5L0iS2NVHjnllM+HA1M0W2eSNjdYzdLmZl1bxTpXa4th+dVli9lZu7B7C2ly79i/hGTmvaClzPBNyX+Rtj7Bmo336zh2lYbRdpD5glozUq+10u91PMDPH+jqhx10eyZpiapr8dFqXl5diMiobknw9CgcjxqMTVBQHK6hS0qYKPmUDONquJn280fBs1PTeA6NMG03gb9FLESKFclcuEZtvM8ZwMMRxSLA9GwIDAQAB");
 		configurationBuilder.AddProduct("100.gold.coins", ProductType.Consumable, new IDs { { "100.gold.coins.mac", "MacAppStore" } });
 		configurationBuilder.AddProduct("500.gold.coins", ProductType.Consumable, new IDs { { "500.gold.coins.mac", "MacAppStore" } });
 		configurationBuilder.AddProduct("sword", ProductType.NonConsumable, new IDs { { "sword.mac", "MacAppStore" } });

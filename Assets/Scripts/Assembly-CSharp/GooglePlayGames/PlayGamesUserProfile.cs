@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using GooglePlayGames.OurUtils;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.SocialPlatforms;
 
 namespace GooglePlayGames
@@ -92,19 +93,18 @@ namespace GooglePlayGames
 		{
 			if (!string.IsNullOrEmpty(AvatarURL))
 			{
-				WWW www = new WWW(AvatarURL);
-				while (!www.isDone)
+				using (UnityWebRequest www = UnityWebRequestTexture.GetTexture(AvatarURL))
 				{
-					yield return null;
-				}
-				if (www.error == null)
-				{
-					mImage = www.texture;
-				}
-				else
-				{
-					mImage = Texture2D.blackTexture;
-					Debug.Log("Error downloading image: " + www.error);
+					yield return www.SendWebRequest();
+					if (www.result == UnityWebRequest.Result.Success)
+					{
+						mImage = DownloadHandlerTexture.GetContent(www);
+					}
+					else
+					{
+						mImage = Texture2D.blackTexture;
+						Debug.Log("Error downloading image: " + www.error);
+					}
 				}
 				mImageLoading = false;
 			}

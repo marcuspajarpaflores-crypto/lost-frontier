@@ -1,6 +1,7 @@
 using System;
 using GooglePlayGames.BasicApi;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.SocialPlatforms;
 
 namespace GooglePlayGames
@@ -31,7 +32,7 @@ namespace GooglePlayGames
 
 		private string mUnlockedImageUrl = string.Empty;
 
-		private WWW mImageFetcher;
+		private UnityWebRequest mImageFetcher;
 
 		private Texture2D mImage;
 
@@ -209,7 +210,12 @@ namespace GooglePlayGames
 			{
 				if (mImageFetcher == null || mImageFetcher.url != text)
 				{
-					mImageFetcher = new WWW(text);
+					if (mImageFetcher != null)
+					{
+						mImageFetcher.Dispose();
+					}
+					mImageFetcher = UnityWebRequestTexture.GetTexture(text);
+					mImageFetcher.SendWebRequest();
 					mImage = null;
 				}
 				if (mImage != null)
@@ -218,7 +224,10 @@ namespace GooglePlayGames
 				}
 				if (mImageFetcher.isDone)
 				{
-					mImage = mImageFetcher.texture;
+					if (mImageFetcher.result == UnityWebRequest.Result.Success)
+					{
+						mImage = DownloadHandlerTexture.GetContent(mImageFetcher);
+					}
 					return mImage;
 				}
 			}

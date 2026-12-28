@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Boo.Lang;
 using UnityEngine;
-using UnityEngine.Analytics;
 using UnityEngine.SceneManagement;
 using UnityScript.Lang;
 
@@ -2633,7 +2632,7 @@ public class MotherBrain : MonoBehaviour
 								_0024params_00241721.Add("Legend", _0024tempInt_00241722);
 								_0024tempInt_00241722 = _0024self__00241756.DB.activeStoryChapter;
 								_0024eventName_00241723 = "Story_" + _0024self__00241756.DB.activeStoryChapter.ToString();
-								Analytics.CustomEvent(_0024eventName_00241723, _0024params_00241721);
+								LegacyAnalytics.CustomEvent(_0024eventName_00241723, _0024params_00241721);
 							}
 							_0024self__00241756.DB.legends[(int)_0024self__00241756.legends[0]].storyMissions[_0024self__00241756.DB.activeStoryChapter - 1].score = _0024tempScore_00241719;
 						}
@@ -2651,7 +2650,7 @@ public class MotherBrain : MonoBehaviour
 							_0024params_00241721.Add("Legend", _0024tempInt_00241722);
 							_0024tempInt_00241722 = _0024self__00241756.DB.activeChallengeChapter;
 							_0024eventName_00241723 = "Challenge_" + _0024self__00241756.DB.activeChallengeChapter.ToString();
-							Analytics.CustomEvent(_0024eventName_00241723, _0024params_00241721);
+							LegacyAnalytics.CustomEvent(_0024eventName_00241723, _0024params_00241721);
 						}
 						_0024self__00241756.DB.legends[(int)_0024self__00241756.legends[0]].challengeMissions[_0024self__00241756.DB.activeChallengeChapter - 1].score = _0024tempScore_00241719;
 					}

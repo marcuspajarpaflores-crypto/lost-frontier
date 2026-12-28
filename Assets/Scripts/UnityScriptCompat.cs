@@ -116,19 +116,26 @@ namespace Boo.Lang
     {
         protected int _state;
 
+        // The value most recently passed to Yield(). Unity's coroutine runner
+        // reads IEnumerator.Current after MoveNext() returns true, so this must
+        // hold the yielded object (e.g. the WaitForSeconds) or the coroutine
+        // would resume on the next frame instead of after the intended delay.
+        protected T _current;
+
         public object Current
         {
-            get { return null; }
+            get { return _current; }
         }
 
         T IEnumerator<T>.Current
         {
-            get { return default(T); }
+            get { return _current; }
         }
 
         public void Reset()
         {
             _state = 0;
+            _current = default(T);
         }
 
         public abstract bool MoveNext();
@@ -136,12 +143,14 @@ namespace Boo.Lang
         protected bool Yield(int state, T value)
         {
             _state = state;
+            _current = value;
             return true;
         }
 
         protected void YieldDefault(int state)
         {
             _state = state;
+            _current = default(T);
         }
 
         public void Dispose()

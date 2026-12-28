@@ -194,6 +194,11 @@ namespace GooglePlayGames
 			Authenticate(callback, false);
 		}
 
+		public void Authenticate(Action<bool, string> callback)
+		{
+			Authenticate(delegate(bool ok) { if (callback != null) callback(ok, null); }, false);
+		}
+
 		public void Authenticate(Action<bool> callback, bool silent)
 		{
 			if (mClient == null)
@@ -207,6 +212,11 @@ namespace GooglePlayGames
 		public void Authenticate(ILocalUser unused, Action<bool> callback)
 		{
 			Authenticate(callback, false);
+		}
+
+		public void Authenticate(ILocalUser unused, Action<bool, string> callback)
+		{
+			Authenticate(callback);
 		}
 
 		public bool IsAuthenticated()

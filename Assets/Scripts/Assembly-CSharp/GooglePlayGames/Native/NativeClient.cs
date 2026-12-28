@@ -164,7 +164,7 @@ namespace GooglePlayGames.Native
 					{
 						RegisterInvitationDelegate(mConfiguration.InvitationDelegate);
 						gameServicesBuilder.SetOnAuthFinishedCallback(HandleAuthTransition);
-						gameServicesBuilder.SetOnTurnBasedMatchEventCallback((Types.MultiplayerEvent eventType, string matchId, NativeTurnBasedMatch match) =>
+						gameServicesBuilder.SetOnTurnBasedMatchEventCallback((GooglePlayGames.Native.Cwrapper.Types.MultiplayerEvent eventType, string matchId, NativeTurnBasedMatch match) =>
 						{
 							mTurnBasedClient.HandleMatchEvent(eventType, matchId, match);
 						});
@@ -200,20 +200,20 @@ namespace GooglePlayGames.Native
 			}
 		}
 
-		internal void HandleInvitation(Types.MultiplayerEvent eventType, string invitationId, GooglePlayGames.Native.PInvoke.MultiplayerInvitation invitation)
+		internal void HandleInvitation(GooglePlayGames.Native.Cwrapper.Types.MultiplayerEvent eventType, string invitationId, GooglePlayGames.Native.PInvoke.MultiplayerInvitation invitation)
 		{
 			Action<Invitation, bool> currentHandler = mInvitationDelegate;
 			if (currentHandler == null)
 			{
 				GooglePlayGames.OurUtils.Logger.d(string.Concat("Received ", eventType, " for invitation ", invitationId, " but no handler was registered."));
 			}
-			else if (eventType == Types.MultiplayerEvent.REMOVED)
+			else if (eventType == GooglePlayGames.Native.Cwrapper.Types.MultiplayerEvent.REMOVED)
 			{
 				GooglePlayGames.OurUtils.Logger.d("Ignoring REMOVED for invitation " + invitationId);
 			}
 			else
 			{
-				bool shouldAutolaunch = eventType == Types.MultiplayerEvent.UPDATED_FROM_APP_LAUNCH;
+				bool shouldAutolaunch = eventType == GooglePlayGames.Native.Cwrapper.Types.MultiplayerEvent.UPDATED_FROM_APP_LAUNCH;
 				Invitation invite = invitation.AsInvitation();
 				PlayGamesHelperObject.RunOnGameThread(() =>
 				{
@@ -483,14 +483,14 @@ namespace GooglePlayGames.Native
 			MaybeFinishAuthentication();
 		}
 
-		private void HandleAuthTransition(Types.AuthOperation operation, CommonErrorStatus.AuthStatus status)
+		private void HandleAuthTransition(GooglePlayGames.Native.Cwrapper.Types.AuthOperation operation, CommonErrorStatus.AuthStatus status)
 		{
 			GooglePlayGames.OurUtils.Logger.d(string.Concat("Starting Auth Transition. Op: ", operation, " status: ", status));
 			lock (AuthStateLock)
 			{
 				switch (operation)
 				{
-				case Types.AuthOperation.SIGN_IN:
+				case GooglePlayGames.Native.Cwrapper.Types.AuthOperation.SIGN_IN:
 					if (status == CommonErrorStatus.AuthStatus.VALID)
 					{
 						if (mSilentAuthCallbacks != null)
@@ -531,7 +531,7 @@ namespace GooglePlayGames.Native
 						InvokeCallbackOnGameThread(callback2, false);
 					}
 					break;
-				case Types.AuthOperation.SIGN_OUT:
+				case GooglePlayGames.Native.Cwrapper.Types.AuthOperation.SIGN_OUT:
 					ToUnauthenticated();
 					break;
 				default:

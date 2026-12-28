@@ -138,6 +138,11 @@ namespace GooglePlayGames
 			mPlatform.Authenticate(callback);
 		}
 
+		public void Authenticate(Action<bool, string> callback)
+		{
+			mPlatform.Authenticate(callback);
+		}
+
 		public void Authenticate(Action<bool> callback, bool silent)
 		{
 			mPlatform.Authenticate(callback, silent);

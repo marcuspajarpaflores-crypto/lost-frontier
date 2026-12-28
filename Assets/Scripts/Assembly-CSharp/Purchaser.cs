@@ -125,7 +125,12 @@ public class Purchaser : MonoBehaviour, IStoreListener
 
 	public void OnInitializeFailed(InitializationFailureReason error)
 	{
-		Debug.Log("OnInitializeFailed InitializationFailureReason:" + error);
+		OnInitializeFailed(error, null);
+	}
+
+	public void OnInitializeFailed(InitializationFailureReason error, string message)
+	{
+		Debug.Log("OnInitializeFailed InitializationFailureReason:" + error + (message == null ? "" : " " + message));
 	}
 
 	public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)

@@ -105,10 +105,13 @@ PlayerSettings:
     data[2]: 0
     data[3]: 0
   AndroidBundleVersionCode: 6
-  AndroidMinSdkVersion: 16
+  AndroidMinSdkVersion: 25
+  AndroidTargetSdkVersion: 0
   AndroidPreferredInstallLocation: 0
   aotOptions:
-  apiCompatibilityLevel: 1
+  apiCompatibilityLevel: 6
+  scriptingBackend:
+    Android: 1
   stripEngineCode: 0
   iPhoneStrippingLevel: 0
   iPhoneScriptCallOptimization: 0
@@ -166,6 +169,7 @@ PlayerSettings:
   iOSDeviceRequirements: []
   iOSURLSchemes: []
   AndroidTargetDevice: 1
+  AndroidTargetArchitectures: 3
   AndroidSplashScreenScale: 0
   androidSplashScreen: {fileID: 0}
   AndroidKeystoreName:

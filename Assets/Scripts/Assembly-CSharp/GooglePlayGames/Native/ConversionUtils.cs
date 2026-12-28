@@ -77,14 +77,14 @@ namespace GooglePlayGames.Native
 			}
 		}
 
-		internal static Types.DataSource AsDataSource(DataSource source)
+		internal static GooglePlayGames.Native.Cwrapper.Types.DataSource AsDataSource(DataSource source)
 		{
 			switch (source)
 			{
 			case DataSource.ReadCacheOrNetwork:
-				return Types.DataSource.CACHE_OR_NETWORK;
+				return GooglePlayGames.Native.Cwrapper.Types.DataSource.CACHE_OR_NETWORK;
 			case DataSource.ReadNetworkOnly:
-				return Types.DataSource.NETWORK_ONLY;
+				return GooglePlayGames.Native.Cwrapper.Types.DataSource.NETWORK_ONLY;
 			default:
 				throw new InvalidOperationException("Found unhandled DataSource: " + source);
 			}

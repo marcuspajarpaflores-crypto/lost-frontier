@@ -8030,13 +8030,6 @@ AudioListener:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 84}
   m_Enabled: 1
---- !u!92 &540
-GUILayer:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 84}
-  m_Enabled: 1
 --- !u!95 &541
 Animator:
   serializedVersion: 3
