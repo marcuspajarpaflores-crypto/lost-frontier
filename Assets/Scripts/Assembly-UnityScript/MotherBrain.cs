@@ -848,6 +848,15 @@ public class MotherBrain : MonoBehaviour
 					_0024self__00241614.turnWarmup = true;
 					_0024self__00241614.turnWarmupTimer = 1.75f;
 					_0024self__00241614.nextUnitDelay = 1.5f;
+					// Reset the AI's per-turn bookkeeping. currentAIPass is only ever
+					// advanced inside AISelectUnit and was never cleared between turns,
+					// so once it reached 20 the AI could no longer select any unit and
+					// the turn never ended. AIpurchaseMode is cleared here too so a
+					// purchase that never resolved cannot wedge the next turn.
+					_0024self__00241614.currentAIPass = 0;
+					_0024self__00241614.AIpurchaseMode = false;
+					_0024self__00241614.purchaseDelay = 0f;
+					_0024self__00241614.aiStallTimer = 0f;
 					YieldDefault(1);
 					goto case 1;
 				}
@@ -3324,6 +3333,11 @@ public class MotherBrain : MonoBehaviour
 
 	private bool AIpurchaseMode;
 
+	// Watchdog for the AI turn. If the AI makes no progress for this many seconds
+	// (no unit selected, no purchase, nothing acting) the turn is force-ended so a
+	// single stuck unit can never freeze the whole match.
+	private float aiStallTimer;
+
 	private bool aggroDefenders;
 
 	public bool riflemanTutorial;
@@ -4532,9 +4546,30 @@ public class MotherBrain : MonoBehaviour
 			{
 				if (players[activeFaction - 1] == PlayerStatus.AI)
 				{
-					AggroDefenders();
-					AI();
-					FastForwardCommand();
+					// An exception anywhere in the AI (a null tile, a missing target,
+					// a bad path) used to abort Update for that frame and leave the
+					// turn half-finished, which reads as "the AI never ends its turn".
+					// Catch it, log it, and let the watchdog in AI() end the turn
+					// instead of freezing the match.
+					try
+					{
+						AggroDefenders();
+						AI();
+						FastForwardCommand();
+					}
+					catch (Exception ex)
+					{
+						MonoBehaviour.print("AI exception, ending turn: " + ex);
+						selectedUnit = null;
+						selectedTile = null;
+						AIpurchaseMode = false;
+						purchaseDelay = 0f;
+						currentAIPass = 0;
+						if (!turnEnding)
+						{
+							StartCoroutine_Auto(endTurn(true));
+						}
+					}
 				}
 				else if (players[activeFaction - 1] == PlayerStatus.defeated)
 				{
@@ -6240,10 +6275,18 @@ public class MotherBrain : MonoBehaviour
 			}
 			selectedUnit = masterUnitArray[i];
 			selectedTile = selectedUnit.myTile;
+			// The defender is about to be driven by the per-type AI below, which only
+			// acts when the unit is in the "waiting" state. Without this the unit keeps
+			// whatever state it ended the previous turn in (usually "acting"), every
+			// AI branch falls through, selectedUnit is never cleared and the AI turn
+			// never ends.
+			selectedUnit.state = AIState.waiting;
 			AIDetermineReachableTiles(selectedUnit.movementRange, (int)selectedUnit.attackRange.y, true);
 			AIFindBestTarget(false);
 			if (!bestTarget)
 			{
+				selectedUnit = null;
+				selectedTile = null;
 				continue;
 			}
 			selectedUnit.defending = false;
@@ -6264,6 +6307,30 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void AI()
 	{
+		// Watchdog: if nothing has been selected, purchased or acted on for a while,
+		// force the turn to end. This is the safety net for any AI path that leaves
+		// selectedUnit set without ever marking it turnDone (which would otherwise
+		// hang the match forever).
+		if (selectedUnit == null && !AIpurchaseMode && !(nextUnitDelay > 0f))
+		{
+			aiStallTimer += Time.deltaTime;
+			if (aiStallTimer >= 3f)
+			{
+				aiStallTimer = 0f;
+				currentAIPass = 0;
+				AIpurchaseMode = false;
+				purchaseDelay = 0f;
+				if (!turnEnding)
+				{
+					StartCoroutine_Auto(endTurn(true));
+				}
+				return;
+			}
+		}
+		else
+		{
+			aiStallTimer = 0f;
+		}
 		if (AIpurchaseMode)
 		{
 			if (!(purchaseDelay > 0f))

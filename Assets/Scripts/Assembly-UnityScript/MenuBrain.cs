@@ -2298,8 +2298,35 @@ public class MenuBrain : MonoBehaviour
 		draggingThreshold = num * 0.03f;
 		swipeThreshold = num * 0.08f;
 		dragFactor = 12.5f / num;
-		music.volume = 0.35f * DB.musicVolume * DB.masterVolume;
-		music.Play();
+		// Menu music. The "Music" AudioSource is serialized with a direct scene
+		// reference to menu.mp3, but a direct reference to a Resources asset does not
+		// always survive the AssetRipper reconstruction / player build. When it does
+		// not, the clip is null and the main menu is silent, while the in-game legend
+		// tracks (which go through Resources.Load) still play. Fall back to
+		// Resources.Load, and make sure the volume is not zeroed by a stale options
+		// value, so the menu soundtrack is always audible.
+		if (!music)
+		{
+			music = GetComponent<AudioSource>();
+		}
+		if ((bool)music)
+		{
+			if (!music.clip)
+			{
+				music.clip = (AudioClip)Resources.Load("Music/menu");
+			}
+			if (!(DB.musicVolume > 0f))
+			{
+				DB.musicVolume = 1f;
+			}
+			if (!(DB.masterVolume > 0f))
+			{
+				DB.masterVolume = 1f;
+			}
+			music.volume = 0.35f * DB.musicVolume * DB.masterVolume;
+			music.loop = true;
+			music.Play();
+		}
 		legendSelectMenuScaleRoot.localScale = new Vector3(0f, 0f, 0f);
 		int num10 = -15;
 		Vector3 localPosition3 = legendSelectMenuScaleRoot.localPosition;

@@ -58,6 +58,60 @@ They are now wrapped in `try/catch` (log and continue) in:
 - `Assets/Scripts/Assembly-CSharp/GooglePlaySavedGameSetup.cs`
 - `Assets/Scripts/Assembly-CSharp/Purchaser.cs`
 
+## Fixes in this revision
+
+### 1. Main menu soundtrack was silent
+
+`MenuBrain.Awake()` starts the menu track with
+
+```csharp
+music.volume = 0.35f * DB.musicVolume * DB.masterVolume;
+music.Play();
+```
+
+`music` is the `AudioSource` on the `Music` object in `mainMenu.unity`, and that
+source is serialized with a **direct scene reference** to `Resources/Music/menu.mp3`.
+A direct reference to a `Resources` asset does not always survive the AssetRipper
+reconstruction / player build, so `music.clip` can be null and the menu plays
+nothing — while the in-game legend tracks still work, because those go through
+`Resources.Load("Music/<legend>")` at runtime.
+
+`MenuBrain.Awake()` now:
+
+- falls back to `GetComponent<AudioSource>()` if the `music` field is unassigned,
+- loads the clip with `Resources.Load("Music/menu")` when `music.clip` is null,
+- clamps `DB.musicVolume` / `DB.masterVolume` to a non-zero value so a stale
+  `"Music"` PlayerPref saved by the options screen cannot mute the menu,
+- sets `music.loop = true` and plays.
+
+### 2. The AI never ended its turn
+
+Two independent causes, both fixed:
+
+- **`currentAIPass` was never reset between turns.** `AISelectUnit()` walks
+  `currentAIPass` from 0 upward looking for a unit with a matching `AIPriority`,
+  and clamps it to 0 only when it reaches 20. Nothing reset it when a new turn
+  began, so after enough turns the counter was already past every unit's priority
+  and `AISelectUnit()` could never select anything again — the AI sat with no
+  `selectedUnit` and never called `endTurn`. `endTurn()` now resets
+  `currentAIPass`, `AIpurchaseMode` and `purchaseDelay` at the start of every turn.
+
+- **`AggroDefenders()` left `selectedUnit` set without a state reset.** It assigns
+  `selectedUnit = masterUnitArray[i]` and then calls `AIFindBestTarget`; if there
+  was no target it `continue`d, leaving `selectedUnit` pointing at a unit that the
+  per-type AI (`standardAI`, `doctorAI`, …) would never act on, because those only
+  run when `selectedUnit.state == AIState.waiting` and the unit still held its
+  previous turn's state. `AggroDefenders()` now sets `state = AIState.waiting`
+  before evaluating, and clears `selectedUnit`/`selectedTile` when it skips a unit.
+
+Two safety nets were added on top:
+
+- a watchdog in `AI()` — if nothing is selected, purchased or acting for 3 seconds
+  the turn is force-ended, so no single stuck unit can freeze a match;
+- a `try/catch` around `AggroDefenders(); AI(); FastForwardCommand();` in `Update()`
+  — an exception in the AI now logs and ends the turn instead of aborting the frame
+  and leaving the turn half-finished.
+
 ## Building
 
 1. Open the folder in Unity **5.4.0b24** (or a newer 5.x that can upgrade the project).
