@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: water_nub_n_d
+  m_Rect:
+    serializedVersion: 2
+    x: 724.02264
+    y: 827.0761
+    width: 107.94105
+    height: 58.84776
+  m_Offset: {x: 1.0068105, y: -0.5000013}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: f1035fc9b9f089647956d196b3d19d50, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: 0.3984375, y: 0.0546875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.4140625, y: -0.2265625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.4140625, y: 0.0234375, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.296875, y: 0.1484375, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.2578125, y: 0.1796875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.171875, y: 0.2265625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.1484375, y: 0.234375, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.0078125, y: -0.2265625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.203125, y: 0.234375, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.4296875, y: 0.1328125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.4296875, y: -0.1796875, z: 0}
+    indices: 0a0009000700080007000900060007000800010007000600050001000600040001000500030001000400000001000300020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 724.02264
+      y: 827.0761
+      width: 107.94105
+      height: 58.84776
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 779, z: 128, w: 856}

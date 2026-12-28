@@ -1,0 +1,83 @@
+# Lost Frontier — reconstructed Unity project
+
+Reconstruction of **LostFrontier_1.0.5-patched.apk** (Unity 5.4.0b24, Android, ARMv7)
+into an editable Unity project, with the startup black-screen causes fixed.
+
+- Unity version: **5.4.0b24** (see `ProjectSettings/ProjectVersion.txt`)
+- Scenes: `Assets/Levels/` — `splashscreen`, `DBload`, `mainMenu`, `main`, `thanks`, `goToMain`
+- Scripts: `Assets/Scripts/Assembly-CSharp` (C#), `Assets/Scripts/Assembly-UnityScript` (UnityScript)
+- `Assets/Scripts/UnityScriptCompat.cs` — runtime shim for the Boo.Lang / UnityScript.Lang
+  types the decompiled UnityScript code needs (`Extensions.get_length`, `op_Equality`,
+  `UnityBuiltins.parseInt/parseFloat`, `GenericGenerator<T>`, `GenericGeneratorEnumerator<T>`,
+  `RuntimeServices.UnboxInt32`). Keep it in the project or the UnityScript assembly will not compile.
+
+## Why the original APK showed a black screen
+
+### 1. Native libraries were stored compressed and unaligned
+
+All 8 `lib/*/*.so` entries (`libunity`, `libmono`, `libmain`, `libgpg` for `armeabi-v7a`
+and `x86`) were stored with `compress_type = 8` (deflate) and no page alignment.
+Unity `dlopen`s these straight out of the APK. On Android 6+ they must be **stored
+uncompressed and 4 KB-aligned**, or the app must set `extractNativeLibs=true`.
+Otherwise the process dies before the first frame — the "black screen forever" signature.
+
+**When you build the APK, make sure:**
+
+- `android:extractNativeLibs="true"` in `<application>` of `AndroidManifest.xml`, **or**
+- the `.so` entries are `STORED` (no compression) and 4 KB-aligned in the zip
+  (e.g. `zipalign -p 4 in.apk out.apk`, and `zip -0` / `aapt` with no compression for `lib/`).
+
+### 2. Unity data files were split into `.splitN` chunks
+
+14 data files — `level3`, `sharedassets2.assets`, `sharedassets3.assets`,
+`sharedassets3.resource` and 10 `*.resource` files — existed **only** as
+`name.split0`, `name.split1`, … with no base file present. Unity looks for `level3`,
+not `level3.split0`, so the scene data could not be loaded at all.
+
+The chunks are valid: concatenating them yields a parseable Unity file
+(`level3` → 8800 objects). If you repack the original APK instead of building from
+this project, reassemble them first:
+
+```sh
+cd assets/bin/Data
+for f in *.split0; do
+  base="${f%.split0}"
+  cat "$base".split* > "$base"
+  rm "$base".split*
+done
+```
+
+### 3. Startup scripts crashed on a re-signed APK
+
+`GPGSignIn.Awake()` and `GooglePlaySavedGameSetup.Awake()` called the Play Games SDK
+unguarded, and `Purchaser.Start()` called `UnityPurchasing.Initialize` unguarded.
+On a sideloaded / re-signed build those throw and abort the scene load.
+They are now wrapped in `try/catch` (log and continue) in:
+
+- `Assets/Scripts/Assembly-CSharp/GPGSignIn.cs`
+- `Assets/Scripts/Assembly-CSharp/GooglePlaySavedGameSetup.cs`
+- `Assets/Scripts/Assembly-CSharp/Purchaser.cs`
+
+## Building
+
+1. Open the folder in Unity **5.4.0b24** (or a newer 5.x that can upgrade the project).
+2. `File → Build Settings → Android`, add the scenes in this order:
+   `splashscreen`, `DBload`, `mainMenu`, `main`, `thanks`, `goToMain`.
+3. Player settings already set: bundle version code 6, min SDK 16, ARMv7, `AndroidIsGame: 1`.
+4. Build, then align and sign yourself:
+
+```sh
+zipalign -p 4 unsigned.apk aligned.apk
+apksigner sign --ks your.keystore --out LostFrontier.apk aligned.apk
+```
+
+## Notes / limitations
+
+- The project is a decompiled reconstruction (AssetRipper export of the APK's
+  `assets/bin/Data`), not the original source. Scripts are decompiled C#/UnityScript.
+- `Assets/Plugins/` contains the original managed DLLs (`Apple.dll`, `Common.dll`,
+  `P31RestKit.dll`, `Stores.dll`, …) needed by the scripts.
+- Play Games sign-in, cloud save and in-app purchases are best-effort only and will
+  no-op on a sideloaded build.
+- The original `.splitN` chunks are not part of this project; the scenes/assets are
+  already in Unity project form.

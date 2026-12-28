@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: ember4
+  m_Rect:
+    serializedVersion: 2
+    x: 675.0761
+    y: 0.07612038
+    width: 78.84776
+    height: 81.86975
+  m_Offset: {x: 20.5, y: 19.989006}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: f110e09a08883834ebba27bf99c9e00b, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: -0.0234375, y: 0.1640625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.1484375, y: -0.4765625, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.1484375, y: -0.1796875, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.4453125, y: -0.4765625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.46875, y: 0.1640625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.46875, y: -0.3671875, z: 0}
+    indices: 050004000300000003000400010003000000020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 675.0761
+      y: 0.07612038
+      width: 78.84776
+      height: 81.86975
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 735, z: 128, w: 61}

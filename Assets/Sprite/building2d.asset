@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: building2d
+  m_Rect:
+    serializedVersion: 2
+    x: 1475.0541
+    y: 285
+    width: 133.86975
+    height: 132.9523
+  m_Offset: {x: 10.011002, y: 61.523846}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 128
+  m_Extrude: 1
+  m_IsPolygon: 0
+  m_AtlasName:
+  m_PackingTag:
+  m_RD:
+    texture: {fileID: 2800000, guid: 9d0eb46867a483647836c07d51351525, type: 3}
+    alphaTexture: {fileID: 0}
+    vertices:
+    - serializedVersion: 2
+      pos: {x: 0.4453125, y: -0.0859375, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.40625, y: -1, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.4453125, y: -0.8671875, z: 0}
+    - serializedVersion: 2
+      pos: {x: 0.2109375, y: 0.0390625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.4140625, y: 0.0390625, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.5, y: -1, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.6015625, y: -0.4453125, z: 0}
+    - serializedVersion: 2
+      pos: {x: -0.6015625, y: -0.9140625, z: 0}
+    indices: 070006000500040005000600010005000400030001000400000001000300020001000000
+    textureRect:
+      serializedVersion: 2
+      x: 1475.0541
+      y: 285
+      width: 133.86975
+      height: 132.9523
+    textureRectOffset: {x: 0, y: 0}
+    settingsRaw: 67
+    uvTransform: {x: 128, y: 1552, z: 128, w: 413}

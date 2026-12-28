@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: eb8fd5f26aaaf7547b49a13dddf90062
+timeCreated: 1798371231
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 3
+  name:
+  fontSize: 256
+  forceTextureCase: -2
+  characterSpacing: 1
+  characterPadding: 0
+  includeFontData: 1
+  fontNames:
+  - CF Old Milwaukee
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 223ac51b1eb3f194da76c0a1cc2f5541, type: 3}
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  userData:
+  assetBundleName:
+  assetBundleVariant:
