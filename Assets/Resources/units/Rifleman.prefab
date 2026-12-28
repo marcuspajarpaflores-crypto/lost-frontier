@@ -1704,152 +1704,152 @@ MonoBehaviour:
   attackFactionArt: -1
   attackValues:
   - VS: 0
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 1
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 2
-    damage: {x: 65, y: 80}
+    damage: {x: 68, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 3
-    damage: {x: 30, y: 38}
+    damage: {x: 32, y: 40}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 80
   - VS: 4
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1.2
     AI_killincentive: 20
   - VS: 5
-    damage: {x: 12, y: 18}
+    damage: {x: 13, y: 19}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 80
   - VS: 6
-    damage: {x: 30, y: 40}
+    damage: {x: 32, y: 42}
     healing: {x: 0, y: 0}
     AI_weight: 1.5
     AI_killincentive: 50
   - VS: 7
-    damage: {x: 35, y: 45}
+    damage: {x: 37, y: 47}
     healing: {x: 0, y: 0}
     AI_weight: 1.4
     AI_killincentive: 40
   - VS: 8
-    damage: {x: 8, y: 15}
+    damage: {x: 8, y: 16}
     healing: {x: 0, y: 0}
     AI_weight: 0
     AI_killincentive: 0
   - VS: 9
-    damage: {x: 50, y: 60}
+    damage: {x: 52, y: 63}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 10
-    damage: {x: 20, y: 30}
+    damage: {x: 21, y: 32}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 11
-    damage: {x: 60, y: 80}
+    damage: {x: 63, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 12
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 13
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 14
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 15
-    damage: {x: 10, y: 20}
+    damage: {x: 10, y: 21}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 16
-    damage: {x: 65, y: 80}
+    damage: {x: 68, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 17
-    damage: {x: 60, y: 70}
+    damage: {x: 63, y: 74}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 18
-    damage: {x: 40, y: 50}
+    damage: {x: 42, y: 52}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 19
-    damage: {x: 7, y: 14}
+    damage: {x: 7, y: 15}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 20
-    damage: {x: 65, y: 80}
+    damage: {x: 68, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 21
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 22
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 23
-    damage: {x: 65, y: 80}
+    damage: {x: 68, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 24
-    damage: {x: 60, y: 75}
+    damage: {x: 63, y: 79}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 25
-    damage: {x: 65, y: 80}
+    damage: {x: 68, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 26
-    damage: {x: 35, y: 45}
+    damage: {x: 37, y: 47}
     healing: {x: 0, y: 0}
     AI_weight: 1.4
     AI_killincentive: 20
   - VS: 27
-    damage: {x: 10, y: 20}
+    damage: {x: 10, y: 21}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 28
-    damage: {x: 60, y: 70}
+    damage: {x: 63, y: 74}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
   - VS: 29
-    damage: {x: 60, y: 80}
+    damage: {x: 63, y: 84}
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20

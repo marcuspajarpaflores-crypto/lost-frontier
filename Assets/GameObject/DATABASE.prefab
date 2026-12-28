@@ -14083,19 +14083,19 @@ MonoBehaviour:
   thanksforplaying: 0
   baseUnitPrices:
   - whichUnit: 0
-    price: 300
+    price: 350
   - whichUnit: 1
-    price: 700
+    price: 600
   - whichUnit: 2
     price: 600
   - whichUnit: 3
     price: 900
   - whichUnit: 4
-    price: 1200
+    price: 1150
   - whichUnit: 5
-    price: 1800
+    price: 1700
   - whichUnit: 6
-    price: 2100
+    price: 1800
   - whichUnit: 7
     price: 1000
   - whichUnit: 8
@@ -14111,19 +14111,19 @@ MonoBehaviour:
   - whichUnit: 13
     price: 500
   - whichUnit: 14
-    price: 600
+    price: 550
   - whichUnit: 15
     price: 1400
   - whichUnit: 16
     price: 600
   - whichUnit: 17
-    price: 700
+    price: 750
   - whichUnit: 18
     price: 500
   - whichUnit: 19
-    price: 1800
+    price: 1450
   - whichUnit: 20
-    price: 1000
+    price: 900
   - whichUnit: 21
     price: 1500
   - whichUnit: 22

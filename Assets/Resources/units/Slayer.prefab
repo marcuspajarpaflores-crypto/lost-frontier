@@ -1620,7 +1620,7 @@ MonoBehaviour:
   movementRange: 4
   baseMovementRange: 4
   bonusMoveAtNight: 0
-  bonusMoveDay: 0
+  bonusMoveDay: 1
   bonusMovementWhileOiled: 0
   movementSound: 0
   movementCosts: 010000006300000063000000010000000200000002000000

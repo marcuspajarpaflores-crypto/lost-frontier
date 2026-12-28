@@ -938,8 +938,8 @@ MonoBehaviour:
   bonusSelfHeal: 0
   counterArmor: 1
   humanArmor: 1
-  shortRangeArmor: 1
-  longRangeArmor: 1
+  shortRangeArmor: 0.909091
+  longRangeArmor: 0.909091
   machineArmor: 1
   monsterArmor: 1
   extraCoverBonus: 0

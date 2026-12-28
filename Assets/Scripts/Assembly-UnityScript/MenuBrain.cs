@@ -2381,6 +2381,20 @@ public class MenuBrain : MonoBehaviour
 		return new _0024forceChallengeMap_00241389(this).GetEnumerator();
 	}
 
+	// Patch notes: the options menu is a 3D raycast UI with no EventSystem, so the
+	// button and the scrollable panel are drawn with IMGUI on top of it.
+	public virtual void OnGUI()
+	{
+		if (showOptionsMenu && !PatchNotes.IsOpen)
+		{
+			if (GUI.Button(new Rect(Screen.width - 190f, Screen.height - 90f, 170f, 60f), "Patch Notes"))
+			{
+				PatchNotes.Toggle();
+			}
+		}
+		PatchNotes.Draw();
+	}
+
 	public virtual void Update()
 	{
 		StartCoroutine_Auto(executeIAP());

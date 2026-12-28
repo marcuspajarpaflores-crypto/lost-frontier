@@ -988,7 +988,7 @@ MonoBehaviour:
   ignoreEnemyUnitCollision: 0
   ignoreEnemyBuildingCollision: 0
   flyOverTerrain: 0
-  attackRange: {x: 1, y: 3}
+  attackRange: {x: 1, y: 4}
   buildPrice: 100
   priceMod: 1
   bountyValue: 0

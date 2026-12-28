@@ -9276,15 +9276,23 @@ public class MotherBrain : MonoBehaviour
 			priceLists[activeFaction - 1].priority[j] = unit.priorityInfo.basePriority;
 			for (int i = 0; i < Extensions.get_length((Array)unit.priorityInfo.adjustments); i++)
 			{
+				// A count-based adjustment ("fewer than N units") is a property of the
+				// army, not of any one unit. It used to sit inside the per-unit loop
+				// below, so it was added once for every unit on the board (Rifleman's
+				// -10 at 2 units became -20). Apply it once and move on.
+				if (unit.priorityInfo.adjustments[i].totalUnitCountLessThan > 0)
+				{
+					if (num < unit.priorityInfo.adjustments[i].totalUnitCountLessThan)
+					{
+						priceLists[activeFaction - 1].priority[j] = priceLists[activeFaction - 1].priority[j] + unit.priorityInfo.adjustments[i].adjustment;
+					}
+					continue;
+				}
 				for (int k = 0; k < Extensions.get_length((Array)masterUnitArray); k++)
 				{
 					if ((bool)masterUnitArray[k])
 					{
-						if (unit.priorityInfo.adjustments[i].totalUnitCountLessThan > 0 && num < unit.priorityInfo.adjustments[i].totalUnitCountLessThan)
-						{
-							priceLists[activeFaction - 1].priority[j] = priceLists[activeFaction - 1].priority[j] + unit.priorityInfo.adjustments[i].adjustment;
-						}
-						else if (unit.priorityInfo.adjustments[i].whichUnit == masterUnitArray[k].unitType && ((unit.priorityInfo.adjustments[i].enemyHas && !isAlly(masterUnitArray[k].faction, activeFaction)) || (unit.priorityInfo.adjustments[i].alreadyHave && masterUnitArray[k].faction == activeFaction)))
+						if (unit.priorityInfo.adjustments[i].whichUnit == masterUnitArray[k].unitType && ((unit.priorityInfo.adjustments[i].enemyHas && !isAlly(masterUnitArray[k].faction, activeFaction)) || (unit.priorityInfo.adjustments[i].alreadyHave && masterUnitArray[k].faction == activeFaction)))
 						{
 							priceLists[activeFaction - 1].priority[j] = priceLists[activeFaction - 1].priority[j] + unit.priorityInfo.adjustments[i].adjustment;
 						}
@@ -9370,7 +9378,17 @@ public class MotherBrain : MonoBehaviour
 		{
 			if (buildPositions[i].validTiles[0] == null)
 			{
-				priceLists[activeFaction - 1].priority[i] = -1000;
+				// No free tile next to a matching building: look wider before giving up.
+				Unit fallbackUnit = (Unit)unitPrefabs[i].GetComponent(typeof(Unit));
+				Tile fallbackTile = AIFindFallbackBuildTile(fallbackUnit.unitType, fallbackUnit.buildsAt);
+				if ((bool)fallbackTile)
+				{
+					addBuildPosition(fallbackTile, fallbackUnit.unitType);
+				}
+				else
+				{
+					priceLists[activeFaction - 1].priority[i] = -1000;
+				}
 			}
 		}
 		int num2 = -1;
@@ -9412,6 +9430,21 @@ public class MotherBrain : MonoBehaviour
 			if (num6 >= num5 && money[activeFaction - 1] < num5)
 			{
 				flag2 = true;
+			}
+		}
+		// The "save up for a Steam Tank / Zeppelin" rule used to zero every priority
+		// for the turn, so the AI banked its money indefinitely even when it could
+		// already afford something. Only save when nothing affordable is available.
+		if (flag2)
+		{
+			for (int j = 0; j < Extensions.get_length((Array)unitPrefabs); j++)
+			{
+				int affordable = (int)((float)DB.baseUnitPrices[j].price * priceLists[activeFaction - 1].priceMod[j]);
+				if (affordable <= money[activeFaction - 1] && priceLists[activeFaction - 1].priority[j] > 0)
+				{
+					flag2 = false;
+					break;
+				}
 			}
 		}
 		for (int j = 0; j < Extensions.get_length((Array)unitPrefabs); j++)
@@ -10834,6 +10867,54 @@ public class MotherBrain : MonoBehaviour
 	public virtual IEnumerator finalizeAIPurchase(Unit theUnit, Tile tileToWalkTo)
 	{
 		return new _0024finalizeAIPurchase_00241678(theUnit, tileToWalkTo, this).GetEnumerator();
+	}
+
+	// Fallback placement search. The normal pass only looks at the four orthogonal
+	// neighbours of a matching building, so once the AI's own units stand on those
+	// tiles every candidate is null, the unit's priority is forced to -1000 and the
+	// AI buys nothing while its money piles up. This scans the whole grid for a free
+	// tile next to one of the AI's buildings (diagonals included), and if that finds
+	// nothing, for any free tile next to any of its buildings.
+	public virtual Tile AIFindFallbackBuildTile(UnitType whichUnit, BuildingType buildsAt)
+	{
+		Tile anyFree = null;
+		for (int i = 0; i < Extensions.get_length((Array)grid.row); i++)
+		{
+			for (int j = 0; j < Extensions.get_length((Array)grid.row[i].column); j++)
+			{
+				Tile tile = grid.row[i].column[j];
+				if (!(bool)tile || tile.building || tile.unit)
+				{
+					continue;
+				}
+				Tile[] neighbours = new Tile[8];
+				neighbours[0] = tile.north;
+				neighbours[1] = tile.south;
+				neighbours[2] = tile.east;
+				neighbours[3] = tile.west;
+				neighbours[4] = (bool)tile.north ? tile.north.east : null;
+				neighbours[5] = (bool)tile.north ? tile.north.west : null;
+				neighbours[6] = (bool)tile.south ? tile.south.east : null;
+				neighbours[7] = (bool)tile.south ? tile.south.west : null;
+				for (int k = 0; k < 8; k++)
+				{
+					Tile n = neighbours[k];
+					if (!(bool)n || !(bool)n.building || n.building.faction != activeFaction)
+					{
+						continue;
+					}
+					if (n.building.buildingType == buildsAt)
+					{
+						return tile;
+					}
+					if (anyFree == null)
+					{
+						anyFree = tile;
+					}
+				}
+			}
+		}
+		return anyFree;
 	}
 
 	public virtual bool validStandingPosition(Tile theTile, Unit theUnit)

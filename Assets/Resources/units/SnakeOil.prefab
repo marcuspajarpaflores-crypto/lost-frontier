@@ -1586,8 +1586,8 @@ MonoBehaviour:
   moneyOnHit: 0
   snakeOilTurns: 0
   snakeOilPower: 0
-  snakeOilBaseTurns: 2
-  snakeOilBasePower: 0.1
+  snakeOilBaseTurns: 3
+  snakeOilBasePower: 0.2
   snakeOilHealing: 0
   airSuperiority: 0
   parachutes: 0
