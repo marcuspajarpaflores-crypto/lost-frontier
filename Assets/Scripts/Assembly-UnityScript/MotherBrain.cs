@@ -5742,6 +5742,12 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void PlayerInput()
 	{
+                // Online: only the player whose turn it is may act. Single-player
+                // and hotseat are unaffected (NetCanAct is always true there).
+                if (!NetCanAct())
+                {
+                        return;
+                }
 		bool flag = false;
 		if (TouchCount > 0)
 		{
@@ -6450,6 +6456,17 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual IEnumerator endTurn(bool AItriggered)
 	{
+                // Online: a human ending their turn goes through the host so every
+                // peer advances the turn together. AI turns are host-only.
+                if (NetSession.Active && !AItriggered && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.EndTurn, 0, 0, 0, 0);
+                                yield break;
+                        }
+                }
 		return new _0024endTurn_00241607(AItriggered, this).GetEnumerator();
 	}
 
@@ -7754,6 +7771,31 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void confirmPurchase()
 	{
+                // Online: the host validates and broadcasts the purchase.
+                if (NetSession.Active && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && consideringPurchase != null)
+                        {
+                                int idx = -1;
+                                if (unitPreviews != null)
+                                {
+                                        for (int i = 0; i < unitPreviews.Length; i++)
+                                        {
+                                                if (unitPreviews[i] == consideringPurchase)
+                                                {
+                                                        idx = i;
+                                                        break;
+                                                }
+                                        }
+                                }
+                                if (idx >= 0)
+                                {
+                                        sync.Request(NetGameSync.Cmd.Purchase, idx, 0, 0, 0);
+                                        return;
+                                }
+                        }
+                }
 		soundPool.Play(2);
 		StartCoroutine_Auto(closeUnitPurchaseUI());
 		tempGO = UnityEngine.Object.Instantiate(unitPrefabs[(int)consideringPurchase.unitType]);
@@ -7827,6 +7869,15 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual IEnumerator capture(Unit attacker, Building defender, bool AItriggered)
 	{
+                if (NetSession.Active && !AItriggered && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && attacker != null && defender != null && defender.myTile != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.Capture, defender.myTile.r, defender.myTile.c, 0, 0);
+                                yield break;
+                        }
+                }
 		return new _0024capture_00241617(attacker, defender, AItriggered, this).GetEnumerator();
 	}
 
@@ -8088,21 +8139,57 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual IEnumerator combat(Unit attacker, Unit defender, bool AItriggered)
 	{
-		return new _0024combat_00241627(attacker, defender, AItriggered, this).GetEnumerator();
-	}
+                if (NetSession.Active && !AItriggered && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && attacker != null && defender != null && defender.myTile != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.Attack, defender.myTile.r, defender.myTile.c, 0, 0);
+                                yield break;
+                        }
+                }
+                return new _0024combat_00241627(attacker, defender, AItriggered, this).GetEnumerator();
+        }
 
-	public virtual IEnumerator heal(Unit attacker, Unit defender, bool AItriggered)
-	{
-		return new _0024heal_00241652(attacker, defender, AItriggered, this).GetEnumerator();
-	}
+        public virtual IEnumerator heal(Unit attacker, Unit defender, bool AItriggered)
+        {
+                if (NetSession.Active && !AItriggered && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && attacker != null && defender != null && defender.myTile != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.Heal, defender.myTile.r, defender.myTile.c, 0, 0);
+                                yield break;
+                        }
+                }
+                return new _0024heal_00241652(attacker, defender, AItriggered, this).GetEnumerator();
+        }
 
-	public virtual IEnumerator buff(Unit attacker, Unit defender, bool AItriggered)
-	{
-		return new _0024buff_00241664(attacker, defender, AItriggered, this).GetEnumerator();
-	}
+        public virtual IEnumerator buff(Unit attacker, Unit defender, bool AItriggered)
+        {
+                if (NetSession.Active && !AItriggered && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && attacker != null && defender != null && defender.myTile != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.Buff, defender.myTile.r, defender.myTile.c, 0, 0);
+                                yield break;
+                        }
+                }
+                return new _0024buff_00241664(attacker, defender, AItriggered, this).GetEnumerator();
+        }
 
-	public virtual IEnumerator destroyCliff(Unit attacker, Tile defender)
-	{
+        public virtual IEnumerator destroyCliff(Unit attacker, Tile defender)
+        {
+                if (NetSession.Active && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && attacker != null && defender != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.CliffAttack, defender.r, defender.c, 0, 0);
+                                yield break;
+                        }
+                }
 		return new _0024destroyCliff_00241644(attacker, defender, this).GetEnumerator();
 	}
 
@@ -8218,6 +8305,17 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void moveCommand(Tile toWhichTile)
 	{
+                // Online: the host validates and broadcasts the move; clients only
+                // replay it. Single-player / hotseat fall straight through.
+                if (NetSession.Active && !NetGameSync.Replaying)
+                {
+                        NetGameSync sync = NetGameSync.Instance;
+                        if (sync != null && selectedUnit != null && selectedUnit.myTile != null)
+                        {
+                                sync.Request(NetGameSync.Cmd.Move, selectedUnit.myTile.r, selectedUnit.myTile.c, 0, 0);
+                                return;
+                        }
+                }
 		attackTextEffect.Stop();
 		moveInProgress = true;
 		generatePath(toWhichTile, selectedUnit);
@@ -11027,6 +11125,138 @@ public class MotherBrain : MonoBehaviour
 			movementSound[i].Stop();
 		}
 	}
+
+        // ------------------------------------------------------------------
+        // Online multiplayer (host-authoritative). See Assets/Scripts/Multiplayer.
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// True when the local player may act right now. In single-player and
+        /// hotseat (NetSession.Active == false) this is always true, so the
+        /// original code paths are unchanged.
+        /// </summary>
+        public bool NetCanAct()
+        {
+                if (!NetSession.Active)
+                {
+                        return true;
+                }
+                if (NetGameSync.Replaying)
+                {
+                        return true;
+                }
+                NetGameSync sync = NetGameSync.Instance;
+                if (sync == null)
+                {
+                        return false;
+                }
+                return sync.LocalOwns(activeFaction);
+        }
+
+        /// <summary>
+        /// Replay a command that the host already validated and broadcast.
+        /// Called on the host and on every client with the same arguments.
+        /// </summary>
+        public void NetPerformAction(int cmd, int a, int b, int c, int d)
+        {
+                switch ((NetGameSync.Cmd)cmd)
+                {
+                case NetGameSync.Cmd.Purchase:
+                {
+                        Unit preview = null;
+                        if (unitPreviews != null && a >= 0 && a < unitPreviews.Length)
+                        {
+                                preview = unitPreviews[a];
+                        }
+                        if (preview != null)
+                        {
+                                considerPurchase(preview);
+                                confirmPurchase();
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.Move:
+                {
+                        Tile t = NetTileAt(a, b);
+                        if (t != null)
+                        {
+                                moveCommand(t);
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.Attack:
+                {
+                        Unit u = NetUnitAt(a, b);
+                        if (u != null)
+                        {
+                                StartCoroutine_Auto(combat(selectedUnit, u, false));
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.Heal:
+                {
+                        Unit u = NetUnitAt(a, b);
+                        if (u != null)
+                        {
+                                StartCoroutine_Auto(heal(selectedUnit, u, false));
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.Buff:
+                {
+                        Unit u = NetUnitAt(a, b);
+                        if (u != null)
+                        {
+                                StartCoroutine_Auto(buff(selectedUnit, u, false));
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.Capture:
+                {
+                        Tile t = NetTileAt(a, b);
+                        if (t != null && t.building != null)
+                        {
+                                StartCoroutine_Auto(capture(selectedUnit, t.building, false));
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.CliffAttack:
+                {
+                        Tile t = NetTileAt(a, b);
+                        if (t != null)
+                        {
+                                StartCoroutine_Auto(destroyCliff(selectedUnit, t));
+                        }
+                        break;
+                }
+                case NetGameSync.Cmd.EndTurn:
+                        StartCoroutine_Auto(endTurn(false));
+                        break;
+                case NetGameSync.Cmd.Surrender:
+                        StartCoroutine_Auto(hitSurrender());
+                        break;
+                }
+        }
+
+        private Tile NetTileAt(int r, int c)
+        {
+                if (grid == null || grid.row == null || r < 0 || r >= grid.row.Length)
+                {
+                        return null;
+                }
+                Row row = grid.row[r];
+                if (row == null || row.column == null || c < 0 || c >= row.column.Length)
+                {
+                        return null;
+                }
+                return row.column[c];
+        }
+
+        private Unit NetUnitAt(int r, int c)
+        {
+                Tile t = NetTileAt(r, c);
+                return t == null ? null : t.unit;
+        }
 
 	public virtual void Main()
 	{

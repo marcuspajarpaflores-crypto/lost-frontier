@@ -1826,6 +1826,38 @@ public class MenuBrain : MonoBehaviour
 					}
 					if (_0024validGame_00241552)
 					{
+                                                // Online: the host's Custom Game configuration is the
+                                                // authoritative match config. Publish it to the lobby
+                                                // instead of loading the scene locally; the lobby's
+                                                // START MATCH broadcasts it and loads "main" on every peer.
+                                                if (NetSession.Active)
+                                                {
+                                                        MatchConfig onlineCfg = MatchConfig.FromMenu(_0024self__00241555);
+                                                        string onlineReason;
+                                                        if (!onlineCfg.IsValid(_0024self__00241555, out onlineReason))
+                                                        {
+                                                                _0024self__00241555.invalidGameWarning = 1f;
+                                                                _0024self__00241555.soundPool.Play(5);
+                                                                goto IL_0412;
+                                                        }
+                                                        NetSession.Config = onlineCfg;
+                                                        NetSession.Notify();
+                                                        if (NetGameSync.Instance != null)
+                                                        {
+                                                                NetGameSync.Instance.HostPublishConfig(onlineCfg);
+                                                        }
+                                                        _0024self__00241555.soundPool.Play(4);
+                                                        _0024self__00241555.startCustomGameButton.press();
+                                                        _0024self__00241555.customMapRoot.localPosition = new Vector3(_0024self__00241555.customMapRoot.localPosition.x, _0024self__00241555.customMapRoot.localPosition.y, -50f);
+                                                        _0024self__00241555.customDetailsRoot.localPosition = new Vector3(_0024self__00241555.customDetailsRoot.localPosition.x, _0024self__00241555.customDetailsRoot.localPosition.y, -50f);
+                                                        _0024self__00241555.partialDim = false;
+                                                        _0024self__00241555.showMainMenu = true;
+                                                        if (NetLobby.Instance != null)
+                                                        {
+                                                                NetLobby.Instance.Current = NetLobby.Screen.Lobby;
+                                                        }
+                                                        goto IL_0412;
+                                                }
 						_0024self__00241555.soundPool.Play(4);
 						_0024self__00241555.startCustomGameButton.press();
 						if (_0024self__00241555.customPlayerCount == 2)
@@ -2393,6 +2425,35 @@ public class MenuBrain : MonoBehaviour
 			}
 		}
 		PatchNotes.Draw();
+
+                // Online multiplayer entry point. Drawn with IMGUI so the existing
+                // 3D menu scene needs no edits.
+                if (showMainMenu && !NetSession.Active && NetLobby.Instance == null)
+                {
+                        if (GUI.Button(new Rect(Screen.width - 190f, Screen.height - 160f, 170f, 60f), "Online Multiplayer"))
+                        {
+                                NetLobby lobby = NetLobby.Ensure(this);
+                                lobby.OpenMenu();
+                        }
+                }
+        }
+
+        /// <summary>
+        /// Host: open the EXISTING Custom Game screen so the host configures the
+        /// online match with the same map picker and parameters as hotseat.
+        /// </summary>
+        public void OpenCustomGameForOnline()
+        {
+                if (!madeGrid)
+                {
+                        generateGrid();
+                        madeGrid = true;
+                }
+                partialDim = true;
+                showMainMenu = false;
+                customMapRoot.localPosition = new Vector3(customMapRoot.localPosition.x, customMapRoot.localPosition.y, 0f);
+                settingUpCustomGame = true;
+                displayMap();
 	}
 
 	public virtual void Update()
@@ -2752,6 +2813,11 @@ public class MenuBrain : MonoBehaviour
 					}
 					else if (transform.name == "LeftArrow_Players")
 					{
+						// Online: the host fixed the player count when creating the room.
+						if (NetSession.Active)
+						{
+							return;
+						}
 						soundPool.Play(0);
 						customPlayerCount--;
 						if (customPlayerCount == 1)
@@ -2765,6 +2831,11 @@ public class MenuBrain : MonoBehaviour
 					}
 					else if (transform.name == "RightArrow_Players")
 					{
+						// Online: the host fixed the player count when creating the room.
+						if (NetSession.Active)
+						{
+							return;
+						}
 						soundPool.Play(0);
 						customPlayerCount++;
 						if (customPlayerCount == 5)
