@@ -1,16 +1,23 @@
 using System;
 using System.Collections.Generic;
-using Unity.Netcode;
+using Fusion;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Host-authoritative gameplay synchronisation.
+/// Host-authoritative gameplay synchronisation, built on Photon Fusion 2.
 ///
 /// The host owns the match: it validates every command (turn ownership, player
 /// ownership, duplicate/outdated commands), runs the existing MotherBrain method
 /// for it, and then broadcasts the same call so every client replays it. Clients
 /// never decide combat outcomes themselves.
+///
+/// Fusion 2 replaces the previous Unity Netcode for GameObjects NetworkBehaviour
+/// (ServerRpc / ClientRpc). The command flow is the same; only the transport
+/// primitives changed:
+///   - [ServerRpc]  -> [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+///   - [ClientRpc]  -> [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+///   - NetworkManager.Singleton.LocalClientId -> Runner.LocalPlayer
 ///
 /// When NetSession.Active is false (single-player and hotseat) none of this runs
 /// and the original code paths are untouched.
@@ -35,9 +42,9 @@ public class NetGameSync : NetworkBehaviour
         Surrender = 9
     }
 
-    /// <summary>Client id -> faction (1..4). Host is faction 1.</summary>
-    private readonly Dictionary<ulong, int> factionOf = new Dictionary<ulong, int>();
-    private readonly Dictionary<int, ulong> clientOfFaction = new Dictionary<int, ulong>();
+    /// <summary>PlayerRef -> faction (1..4). Host is faction 1.</summary>
+    private readonly Dictionary<PlayerRef, int> factionOf = new Dictionary<PlayerRef, int>();
+    private readonly Dictionary<int, PlayerRef> playerOfFaction = new Dictionary<int, PlayerRef>();
 
     /// <summary>Last command sequence accepted from each faction (duplicate/outdated guard).</summary>
     private readonly Dictionary<int, int> lastSeq = new Dictionary<int, int>();
@@ -65,43 +72,32 @@ public class NetGameSync : NetworkBehaviour
         }
     }
 
-    public override void OnNetworkSpawn()
+    public override void Spawned()
     {
         Instance = this;
-        if (IsServer)
+        if (Object != null && Object.HasStateAuthority)
         {
-            NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
-            NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
-            AssignFaction(NetworkManager.ServerClientId);
-        }
-    }
-
-    public override void OnNetworkDespawn()
-    {
-        if (IsServer && NetworkManager.Singleton != null)
-        {
-            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
-            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            AssignFaction(Runner.LocalPlayer);
         }
     }
 
     // ---------------------------------------------------------------- ownership
 
-    /// <summary>Faction (1..4) owned by a client id, or 0 if none.</summary>
-    public int FactionOf(ulong clientId)
+    /// <summary>Faction (1..4) owned by a player, or 0 if none.</summary>
+    public int FactionOf(PlayerRef player)
     {
         int f;
-        return factionOf.TryGetValue(clientId, out f) ? f : 0;
+        return factionOf.TryGetValue(player, out f) ? f : 0;
     }
 
     /// <summary>Faction owned by the local player, or 0 when not in an online match.</summary>
     public int LocalFaction()
     {
-        if (!NetSession.Active || NetworkManager.Singleton == null)
+        if (!NetSession.Active || Runner == null)
         {
             return 0;
         }
-        return FactionOf(NetworkManager.Singleton.LocalClientId);
+        return FactionOf(Runner.LocalPlayer);
     }
 
     /// <summary>True when the local player may act for the given faction.</summary>
@@ -114,28 +110,19 @@ public class NetGameSync : NetworkBehaviour
         return LocalFaction() == faction;
     }
 
-    private void OnClientConnected(ulong clientId)
+    /// <summary>Host: give a player the next free faction slot (1..PlayerCount).</summary>
+    private void AssignFaction(PlayerRef player)
     {
-        if (!IsServer)
-        {
-            return;
-        }
-        AssignFaction(clientId);
-    }
-
-    /// <summary>Host: give a client the next free faction slot (1..PlayerCount).</summary>
-    private void AssignFaction(ulong clientId)
-    {
-        if (factionOf.ContainsKey(clientId))
+        if (factionOf.ContainsKey(player))
         {
             return;
         }
         for (int f = 1; f <= NetSession.PlayerCount; f++)
         {
-            if (!clientOfFaction.ContainsKey(f))
+            if (!playerOfFaction.ContainsKey(f))
             {
-                factionOf[clientId] = f;
-                clientOfFaction[f] = clientId;
+                factionOf[player] = f;
+                playerOfFaction[f] = player;
                 return;
             }
         }
@@ -146,16 +133,16 @@ public class NetGameSync : NetworkBehaviour
     /// <summary>Host: push the current Custom Game configuration to every client's lobby.</summary>
     public void HostPublishConfig(MatchConfig cfg)
     {
-        if (!IsServer)
+        if (Runner == null || !Runner.IsServer)
         {
             return;
         }
         NetSession.Config = cfg;
-        PublishConfigClientRpc(cfg.ToJson());
+        PublishConfigRpc(cfg.ToJson());
     }
 
-    [ClientRpc]
-    private void PublishConfigClientRpc(string json)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void PublishConfigRpc(string json)
     {
         NetSession.Config = MatchConfig.FromJson(json);
         NetSession.Notify();
@@ -164,7 +151,7 @@ public class NetGameSync : NetworkBehaviour
     /// <summary>Host: broadcast the configuration and load the match on every peer.</summary>
     public void HostStartMatch(MatchConfig cfg)
     {
-        if (!IsServer)
+        if (Runner == null || !Runner.IsServer)
         {
             return;
         }
@@ -175,12 +162,12 @@ public class NetGameSync : NetworkBehaviour
         }
         NetSession.Config = cfg;
         string json = cfg.ToJson();
-        StartMatchClientRpc(json);
+        StartMatchRpc(json);
         ApplyAndLoad(json);
     }
 
-    [ClientRpc]
-    private void StartMatchClientRpc(string json)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void StartMatchRpc(string json)
     {
         ApplyAndLoad(json);
     }
@@ -225,9 +212,13 @@ public class NetGameSync : NetworkBehaviour
         {
             return true;
         }
-        if (IsServer)
+        if (Runner == null)
         {
-            return HostExecute(cmd, a, b, c, d, NetworkManager.ServerClientId);
+            return false;
+        }
+        if (Runner.IsServer)
+        {
+            return HostExecute(cmd, a, b, c, d, Runner.LocalPlayer);
         }
         int faction = LocalFaction();
         if (faction == 0)
@@ -235,14 +226,14 @@ public class NetGameSync : NetworkBehaviour
             return false;
         }
         int seq = nextSeq++;
-        SubmitCommandServerRpc((int)cmd, a, b, c, d, faction, seq);
+        SubmitCommandRpc((int)cmd, a, b, c, d, faction, seq);
         return true;
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    private void SubmitCommandServerRpc(int cmd, int a, int b, int c, int d, int faction, int seq, ServerRpcParams rpc = default(ServerRpcParams))
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void SubmitCommandRpc(int cmd, int a, int b, int c, int d, int faction, int seq, RpcInfo info = default(RpcInfo))
     {
-        ulong sender = rpc.Receive.SenderClientId;
+        PlayerRef sender = info.Source;
         int realFaction = FactionOf(sender);
         if (realFaction == 0 || realFaction != faction)
         {
@@ -253,9 +244,9 @@ public class NetGameSync : NetworkBehaviour
     }
 
     /// <summary>Host: validate, run, then broadcast.</summary>
-    private bool HostExecute(Cmd cmd, int a, int b, int c, int d, ulong sender)
+    private bool HostExecute(Cmd cmd, int a, int b, int c, int d, PlayerRef sender)
     {
-        if (!IsServer || matchOver)
+        if (Runner == null || !Runner.IsServer || matchOver)
         {
             return false;
         }
@@ -264,7 +255,7 @@ public class NetGameSync : NetworkBehaviour
         {
             return false;
         }
-        int faction = sender == NetworkManager.ServerClientId ? 1 : FactionOf(sender);
+        int faction = sender == Runner.LocalPlayer ? 1 : FactionOf(sender);
         if (faction == 0)
         {
             return false;
@@ -296,14 +287,14 @@ public class NetGameSync : NetworkBehaviour
         brain.NetPerformAction((int)cmd, a, b, c, d);
         Replaying = false;
 
-        ApplyCommandClientRpc((int)cmd, a, b, c, d, seed);
+        ApplyCommandRpc((int)cmd, a, b, c, d, seed);
         return true;
     }
 
-    [ClientRpc]
-    private void ApplyCommandClientRpc(int cmd, int a, int b, int c, int d, int seed)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void ApplyCommandRpc(int cmd, int a, int b, int c, int d, int seed)
     {
-        if (IsServer)
+        if (Runner != null && Runner.IsServer)
         {
             return;
         }
@@ -392,34 +383,18 @@ public class NetGameSync : NetworkBehaviour
 
     // ------------------------------------------------------- disconnect / end
 
-    private void OnClientDisconnected(ulong clientId)
-    {
-        if (!IsServer)
-        {
-            return;
-        }
-        int faction = FactionOf(clientId);
-        if (faction == 0)
-        {
-            return;
-        }
-        // A temporary network interruption must not silently defeat a player:
-        // the slot is held open so the same client can reconnect and reclaim it.
-        NotifyClientRpc("Player " + faction + " lost connection. Their slot is held for reconnection.");
-    }
-
     /// <summary>Host: a player has forfeited.</summary>
     public void HostSetFactionDefeated(int faction)
     {
-        if (!IsServer)
+        if (Runner == null || !Runner.IsServer)
         {
             return;
         }
-        SetDefeatedClientRpc(faction);
+        SetDefeatedRpc(faction);
     }
 
-    [ClientRpc]
-    private void SetDefeatedClientRpc(int faction)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void SetDefeatedRpc(int faction)
     {
         MotherBrain brain = FindBrain();
         if (brain != null && faction >= 1 && faction <= 4)
@@ -428,8 +403,8 @@ public class NetGameSync : NetworkBehaviour
         }
     }
 
-    [ClientRpc]
-    private void NotifyClientRpc(string message)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void NotifyRpc(string message)
     {
         lastNotice = message;
         NetSession.SetStatus(message);
@@ -438,16 +413,16 @@ public class NetGameSync : NetworkBehaviour
     /// <summary>Host: broadcast the end of the match.</summary>
     public void HostEndMatch(bool victory)
     {
-        if (!IsServer)
+        if (Runner == null || !Runner.IsServer)
         {
             return;
         }
         matchOver = true;
-        EndMatchClientRpc(victory);
+        EndMatchRpc(victory);
     }
 
-    [ClientRpc]
-    private void EndMatchClientRpc(bool victory)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void EndMatchRpc(bool victory)
     {
         matchOver = true;
         MotherBrain brain = FindBrain();
@@ -458,9 +433,9 @@ public class NetGameSync : NetworkBehaviour
         }
     }
 
-    private void Update()
+    public override void Render()
     {
-        if (!IsServer || !matchStarted || endBroadcast)
+        if (Runner == null || !Runner.IsServer || !matchStarted || endBroadcast)
         {
             return;
         }

@@ -29,12 +29,8 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0",
-    "com.unity.netcode.gameobjects": "2.0.0",
+    "com.exitgames.photonfusion": "2.0.12",
     "com.unity.purchasing": "4.15.1",
-    "com.unity.services.authentication": "3.3.3",
-    "com.unity.services.core": "1.12.5",
-    "com.unity.services.relay": "1.0.5",
-    "com.unity.transport": "2.2.1",
     "com.unity.ugui": "2.0.0"
   }
 }

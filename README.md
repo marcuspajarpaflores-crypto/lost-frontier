@@ -136,39 +136,34 @@ apksigner sign --ks your.keystore --out LostFrontier.apk aligned.apk
 - The original `.splitN` chunks are not part of this project; the scenes/assets are
   already in Unity project form.
 
-## Online multiplayer (player-hosted)
+## Online multiplayer (player-hosted, Photon Fusion 2)
 
 One player hosts the match from their device; the others join with a room code.
-There is no dedicated game server. Unity **Netcode for GameObjects** carries the
-gameplay traffic and **Unity Relay** is the connection intermediary (NAT
-traversal / relay when a direct connection is not possible). The host is
-authoritative over gameplay.
+There is no dedicated game server. **Photon Fusion 2** carries the gameplay
+traffic through the Photon cloud and the host is authoritative over gameplay.
 
-### Packages
+### Photon Fusion 2 setup
 
-`Packages/manifest.json` now includes:
-
-- `com.unity.netcode.gameobjects` 2.0.0
-- `com.unity.transport` 2.2.1
-- `com.unity.services.relay` 1.0.5
-- `com.unity.services.authentication` 3.3.3
-- `com.unity.services.core` 1.12.5
-
-### Unity Gaming Services setup
-
-1. Create a project at <https://cloud.unity.com> (Unity Gaming Services).
-2. Enable **Authentication** (anonymous sign-in is used) and **Relay**.
-3. In the Unity Editor: `Edit → Project Settings → Services`, link the project
-   (this writes `ProjectSettings/ProjectSettings.asset`'s cloud project id and
-   the `Assets/Resources/...` UGS config). No API keys are stored in the repo.
-4. Relay is free up to the UGS free-tier bandwidth; no credentials are needed in
-   the client beyond the linked project id.
+- `Packages/manifest.json` includes `com.exitgames.photonfusion` 2.0.12.
+  The Fusion SDK is distributed through the Photon package registry / the
+  Fusion 2 `.unitypackage`; if the package entry does not resolve in your
+  Unity version, import the Fusion 2 SDK from the Photon dashboard
+  (`https://dashboard.photonengine.com`) via `Assets → Import Package → Custom
+  Package`. The project targets Unity 6000.7.1f1, which Fusion 2 supports.
+- The Fusion App ID is stored in
+  `Assets/Photon/Fusion/Resources/PhotonAppSettings.asset`
+  (`AppSettings.AppIdFusion`). It is the App ID from the Photon dashboard for
+  this game. No other credentials are needed in the client.
+- Fusion 2 requires a `NetworkProjectConfig` asset; the Fusion Hub creates one
+  on first import (`Tools → Fusion → Fusion Hub`). No prefabs need to be
+  registered because the network objects are created at runtime.
 
 ### How it works
 
-- `Assets/Scripts/Multiplayer/NetSession.cs` — UGS init + anonymous sign-in,
-  Relay allocation for the host (join code = room code, `maxConnections =
-  playerCount - 1`), join by code, status/error strings.
+- `Assets/Scripts/Multiplayer/NetSession.cs` — creates the Fusion
+  `NetworkRunner` and starts a session: `GameMode.Host` for the host (session
+  name = room code, `PlayerCount` = 2..4) or `GameMode.Client` to join by room
+  code. Exposes `Active / IsHost / RoomCode / Status / PlayerCount / Config`.
 - `Assets/Scripts/Multiplayer/MatchConfig.cs` — a snapshot of the **existing**
   Custom Game configuration (`MenuBrain.customPlayerCount`, `selectedMap`,
   `customGameLegends[]`, `Database.active*`). It is not a second settings system:
@@ -179,15 +174,17 @@ authoritative over gameplay.
 - `Assets/Scripts/Multiplayer/NetLobby.cs` — IMGUI online menu, host/join
   screens and lobby (room code, connected players, map, player count, settings,
   Start enabled only when the slots are filled and the config is valid).
-- `Assets/Scripts/Multiplayer/NetBootstrap.cs` — creates the `NetworkManager`,
-  `UnityTransport` and `NetGameSync` at runtime, so the existing scenes are
-  untouched and single-player/hotseat never see a NetworkManager.
-- `Assets/Scripts/Multiplayer/NetGameSync.cs` — host-authoritative sync. Clients
-  send a `ServerRpc` command (purchase, move, attack, heal, buff, capture, cliff
-  attack, end turn, surrender); the host checks the sender owns the faction and
-  that it is that faction's turn, rejects duplicate/outdated commands, runs the
-  existing `MotherBrain` method, and broadcasts a `ClientRpc` that replays the
-  same call on every client with the same RNG seed.
+- `Assets/Scripts/Multiplayer/NetBootstrap.cs` — creates the Fusion
+  `NetworkRunner` and `NetworkSceneManagerDefault` at runtime, so the existing
+  scenes are untouched and single-player/hotseat never see a runner.
+- `Assets/Scripts/Multiplayer/NetGameSync.cs` — host-authoritative sync, a
+  Fusion `NetworkBehaviour`. Clients send a
+  `[Rpc(RpcSources.All, RpcTargets.StateAuthority)]` command (purchase, move,
+  attack, heal, buff, capture, cliff attack, end turn, surrender); the host
+  checks the sender owns the faction and that it is that faction's turn, rejects
+  duplicate/outdated commands, runs the existing `MotherBrain` method, and
+  broadcasts a `[Rpc(RpcSources.StateAuthority, RpcTargets.All)]` that replays
+  the same call on every client with the same RNG seed.
 
 ### Hooks in the existing code
 
@@ -213,3 +210,18 @@ unchanged:
   table; automatic re-claim of the same faction on reconnect is not implemented.
 - Hidden-unit visibility rules are unchanged: the host sends the same state to
   all clients, so a client can see the same board the host sees.
+
+## Camera zoom (all game modes)
+
+`Assets/Scripts/CameraZoom.cs` is added to the `MotherBrain` object in
+`MotherBrain.Awake()`, so it is active in every in-game mode (campaign,
+challenge, custom and online). It zooms the orthographic camera pair
+(`cameraLens` / `cameraLensNight`) between 0.6x and 1.8x of the size the game
+computed for the current aspect ratio.
+
+Controls:
+
+- Mouse wheel (desktop)
+- Two-finger pinch (touch)
+- `+` / `-` keys
+- On-screen `+` / `-` buttons (bottom-right, for touch players)

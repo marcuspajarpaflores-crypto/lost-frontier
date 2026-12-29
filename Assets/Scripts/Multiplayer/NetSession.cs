@@ -1,18 +1,21 @@
 using System;
 using System.Threading.Tasks;
-using Unity.Netcode;
-using Unity.Netcode.Transports.UTP;
-using Unity.Services.Authentication;
-using Unity.Services.Core;
-using Unity.Services.Relay;
-using Unity.Services.Relay.Models;
+using Fusion;
+using Fusion.Sockets;
 using UnityEngine;
 
 /// <summary>
-/// Player-hosted online session: one player hosts the match from their device,
-/// the others join with a room code. Unity Relay is only the connection
-/// intermediary (NAT traversal / relay when a direct connection is not possible);
-/// there is no dedicated game server we operate. The host is authoritative.
+/// Player-hosted online session built on Photon Fusion 2.
+///
+/// One player hosts the match from their device (Fusion Host Mode); the others
+/// join the same session by name (the "room code"). There is no dedicated game
+/// server we operate: the host is authoritative over gameplay and Fusion relays
+/// the traffic through the Photon cloud.
+///
+/// This replaces the previous Unity Netcode for GameObjects + Unity Relay
+/// implementation. The public surface (Active / IsHost / RoomCode / Status /
+/// PlayerCount / Config / HostAsync / JoinAsync / Leave) is unchanged so the
+/// existing MenuBrain / MotherBrain hooks keep working.
 /// </summary>
 public static class NetSession
 {
@@ -35,7 +38,8 @@ public static class NetSession
 
     public static event Action Changed;
 
-    private static bool servicesReady;
+    /// <summary>The Fusion runner for the current session (null when offline).</summary>
+    public static NetworkRunner Runner { get; private set; }
 
     public static void Reset()
     {
@@ -72,32 +76,6 @@ public static class NetSession
         Notify();
     }
 
-    private static async Task<bool> EnsureServices()
-    {
-        if (servicesReady)
-        {
-            return true;
-        }
-        try
-        {
-            if (UnityServices.State != ServicesInitializationState.Initialized)
-            {
-                await UnityServices.InitializeAsync();
-            }
-            if (!AuthenticationService.Instance.IsSignedIn)
-            {
-                await AuthenticationService.Instance.SignInAnonymouslyAsync();
-            }
-            servicesReady = true;
-            return true;
-        }
-        catch (Exception e)
-        {
-            SetError("Could not reach Unity services: " + e.Message);
-            return false;
-        }
-    }
-
     /// <summary>Host a room. maxPlayers is the total player count including the host.</summary>
     public static async Task<bool> HostAsync(int maxPlayers)
     {
@@ -115,26 +93,35 @@ public static class NetSession
         SetStatus("Creating room...");
         try
         {
-            if (!await EnsureServices())
+            NetworkRunner runner = NetBootstrap.EnsureRunner();
+            PlayerCount = maxPlayers;
+            // Fusion session names are the room code. Keep it short and readable.
+            string session = NewRoomCode();
+
+            StartGameResult result = await runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.Host,
+                SessionName = session,
+                PlayerCount = maxPlayers,
+                Scene = NetBootstrap.MenuScene,
+                SceneManager = NetBootstrap.EnsureSceneManager(runner)
+            });
+
+            if (!result.Ok)
             {
                 Busy = false;
+                Active = false;
+                IsHost = false;
+                SetError("Could not host: " + result.ShutdownReason);
                 return false;
             }
-            NetBootstrap.EnsureNetworkManager();
-            int maxConnections = maxPlayers - 1;
-            Allocation allocation = await RelayService.Instance.CreateAllocationAsync(maxConnections);
-            string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
 
-            UnityTransport transport = NetBootstrap.Transport;
-            transport.SetRelayServerData(new RelayServerData(allocation, "dtls"));
-
-            PlayerCount = maxPlayers;
-            RoomCode = joinCode;
+            Runner = runner;
+            RoomCode = session;
             IsHost = true;
             Active = true;
             Busy = false;
-            SetStatus("Room " + joinCode + " open. Waiting for players...");
-            NetworkManager.Singleton.StartHost();
+            SetStatus("Room " + session + " open. Waiting for players...");
             return true;
         }
         catch (Exception e)
@@ -147,7 +134,7 @@ public static class NetSession
         }
     }
 
-    /// <summary>Join a room by its code.</summary>
+    /// <summary>Join a room by its code (the Fusion session name).</summary>
     public static async Task<bool> JoinAsync(string code)
     {
         if (Busy)
@@ -165,22 +152,31 @@ public static class NetSession
         SetStatus("Connecting to room " + code + "...");
         try
         {
-            if (!await EnsureServices())
+            NetworkRunner runner = NetBootstrap.EnsureRunner();
+
+            StartGameResult result = await runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.Client,
+                SessionName = code,
+                Scene = NetBootstrap.MenuScene,
+                SceneManager = NetBootstrap.EnsureSceneManager(runner)
+            });
+
+            if (!result.Ok)
             {
                 Busy = false;
+                Active = false;
+                IsHost = false;
+                SetError("Could not join room " + code + ": " + result.ShutdownReason);
                 return false;
             }
-            NetBootstrap.EnsureNetworkManager();
-            JoinAllocation join = await RelayService.Instance.JoinAllocationAsync(code);
-            UnityTransport transport = NetBootstrap.Transport;
-            transport.SetRelayServerData(new RelayServerData(join, "dtls"));
 
+            Runner = runner;
             RoomCode = code;
             IsHost = false;
             Active = true;
             Busy = false;
-            SetStatus("Connecting...");
-            NetworkManager.Singleton.StartClient();
+            SetStatus("Connected to room " + code + ".");
             return true;
         }
         catch (Exception e)
@@ -193,19 +189,33 @@ public static class NetSession
         }
     }
 
-    /// <summary>Leave the current session and shut the network manager down.</summary>
+    /// <summary>Leave the current session and shut the runner down.</summary>
     public static void Leave()
     {
         try
         {
-            if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+            if (Runner != null)
             {
-                NetworkManager.Singleton.Shutdown();
+                Runner.Shutdown();
             }
         }
         catch (Exception)
         {
         }
+        Runner = null;
         Reset();
+    }
+
+    /// <summary>Short, human-typeable room code (no ambiguous characters).</summary>
+    private static string NewRoomCode()
+    {
+        const string alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        System.Random rng = new System.Random();
+        char[] chars = new char[5];
+        for (int i = 0; i < chars.Length; i++)
+        {
+            chars[i] = alphabet[rng.Next(alphabet.Length)];
+        }
+        return new string(chars);
     }
 }

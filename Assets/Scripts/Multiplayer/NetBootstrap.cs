@@ -1,78 +1,87 @@
-using Unity.Netcode;
-using Unity.Netcode.Transports.UTP;
+using Fusion;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Creates the NetworkManager / UnityTransport / NetGameSync objects at runtime.
+/// Creates the Photon Fusion 2 NetworkRunner (and its scene manager) at runtime.
 ///
 /// The project is a decompiled reconstruction whose scenes are large YAML files;
-/// adding NetworkManager components to them by hand is fragile. Building the
-/// network objects in code keeps the existing scenes untouched and means the
-/// single-player and hotseat paths never see a NetworkManager at all.
+/// adding a NetworkRunner component to them by hand is fragile. Building the
+/// runner in code keeps the existing scenes untouched and means the single-player
+/// and hotseat paths never see a runner at all.
+///
+/// Fusion 2 replaces the previous Unity Netcode for GameObjects NetworkManager +
+/// UnityTransport + Unity Relay stack.
 /// </summary>
 public static class NetBootstrap
 {
-    private static NetworkManager manager;
-    private static UnityTransport transport;
+    private static NetworkRunner runner;
+    private static NetworkSceneManagerDefault sceneManager;
 
-    public static UnityTransport Transport
+    /// <summary>The runner for the current session, created on first use.</summary>
+    public static NetworkRunner Runner
+    {
+        get { return EnsureRunner(); }
+    }
+
+    /// <summary>
+    /// The scene the runner starts in. Fusion needs a valid SceneRef; the menu
+    /// scene is where the online lobby lives, so the session starts there and the
+    /// match scene ("main") is loaded later by NetGameSync.
+    /// </summary>
+    public static SceneRef MenuScene
     {
         get
         {
-            EnsureNetworkManager();
-            return transport;
-        }
-    }
-
-    public static NetworkManager Manager
-    {
-        get
-        {
-            EnsureNetworkManager();
-            return manager;
-        }
-    }
-
-    public static void EnsureNetworkManager()
-    {
-        if (manager != null)
-        {
-            return;
-        }
-        if (NetworkManager.Singleton != null)
-        {
-            manager = NetworkManager.Singleton;
-            transport = manager.GetComponent<UnityTransport>();
-            if (transport == null)
+            Scene active = SceneManager.GetActiveScene();
+            if (active.IsValid() && active.buildIndex >= 0)
             {
-                transport = manager.gameObject.AddComponent<UnityTransport>();
+                return SceneRef.FromIndex(active.buildIndex);
             }
-            EnsureSyncObject();
-            return;
+            return SceneRef.FromIndex(0);
         }
-
-        GameObject go = new GameObject("NetworkManager");
-        Object.DontDestroyOnLoad(go);
-        transport = go.AddComponent<UnityTransport>();
-        manager = go.AddComponent<NetworkManager>();
-        manager.NetworkConfig = new NetworkConfig
-        {
-            NetworkTransport = transport,
-            EnableSceneManagement = false,
-            ConnectionApproval = false
-        };
-        EnsureSyncObject();
     }
 
-    private static void EnsureSyncObject()
+    public static NetworkRunner EnsureRunner()
     {
-        if (manager == null)
+        if (runner != null)
         {
-            return;
+            return runner;
         }
-        if (manager.gameObject.GetComponent<NetGameSync>() == null)
+
+        // Reuse an existing runner if one is already in the scene.
+        NetworkRunner existing = Object.FindObjectOfType<NetworkRunner>();
+        if (existing != null)
         {
-            manager.gameObject.AddComponent<NetGameSync>();
+            runner = existing;
+            return runner;
         }
+
+        GameObject go = new GameObject("NetworkRunner");
+        Object.DontDestroyOnLoad(go);
+        runner = go.AddComponent<NetworkRunner>();
+        // The host and clients both feed input; the game is turn-based so this is
+        // only used for the local player's own commands.
+        runner.ProvideInput = true;
+        return runner;
+    }
+
+    /// <summary>The Fusion scene manager used to load the match scene on every peer.</summary>
+    public static NetworkSceneManagerDefault EnsureSceneManager(NetworkRunner forRunner)
+    {
+        if (sceneManager != null)
+        {
+            return sceneManager;
+        }
+        if (forRunner == null)
+        {
+            return null;
+        }
+        sceneManager = forRunner.GetComponent<NetworkSceneManagerDefault>();
+        if (sceneManager == null)
+        {
+            sceneManager = forRunner.gameObject.AddComponent<NetworkSceneManagerDefault>();
+        }
+        return sceneManager;
     }
 }

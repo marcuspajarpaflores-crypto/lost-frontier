@@ -3528,6 +3528,14 @@ public class MotherBrain : MonoBehaviour
 		num4 /= 0.4446768f;
 		cameraLens.orthographicSize = 3.5f + 1.2f * num4;
 		cameraLensNight.orthographicSize = cameraLens.orthographicSize;
+		// Zoom in/out for every in-game mode (campaign, challenge, custom, online).
+		CameraZoom zoom = gameObject.GetComponent<CameraZoom>();
+		if (zoom == null)
+		{
+			zoom = gameObject.AddComponent<CameraZoom>();
+		}
+		zoom.main = cameraLens;
+		zoom.night = cameraLensNight;
 		if (!editorMode)
 		{
 			UIBottomRight.position = cameraLens.ViewportToWorldPoint(new Vector3(1f, 0f, 4f));

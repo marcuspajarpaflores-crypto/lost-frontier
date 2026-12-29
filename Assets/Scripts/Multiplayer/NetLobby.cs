@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.Netcode;
+using Fusion;
 using UnityEngine;
 
 /// <summary>
@@ -413,31 +413,36 @@ public class NetLobby : MonoBehaviour
 
     private int ConnectedCount()
     {
-        NetworkManager nm = NetworkManager.Singleton;
-        if (nm == null || !nm.IsListening)
+        NetworkRunner runner = NetSession.Runner;
+        if (runner == null || !runner.IsRunning)
         {
             return NetSession.Active ? 1 : 0;
         }
-        return nm.ConnectedClientsIds.Count;
+        int count = 0;
+        foreach (PlayerRef p in runner.ActivePlayers)
+        {
+            count++;
+        }
+        return count;
     }
 
     private List<string> PlayerNames()
     {
         List<string> names = new List<string>();
-        NetworkManager nm = NetworkManager.Singleton;
-        if (nm == null || !nm.IsListening)
+        NetworkRunner runner = NetSession.Runner;
+        if (runner == null || !runner.IsRunning)
         {
             names.Add(NetSession.IsHost ? "Host (you)" : "You");
             return names;
         }
-        foreach (ulong id in nm.ConnectedClientsIds)
+        foreach (PlayerRef p in runner.ActivePlayers)
         {
-            string label = "Player " + id;
-            if (id == nm.LocalClientId)
+            string label = "Player " + p.PlayerId;
+            if (p == runner.LocalPlayer)
             {
                 label += " (you)";
             }
-            if (id == 0UL)
+            if (p == runner.LocalPlayer && runner.IsServer)
             {
                 label += " - host";
             }
