@@ -135,3 +135,81 @@ apksigner sign --ks your.keystore --out LostFrontier.apk aligned.apk
   no-op on a sideloaded build.
 - The original `.splitN` chunks are not part of this project; the scenes/assets are
   already in Unity project form.
+
+## Online multiplayer (player-hosted)
+
+One player hosts the match from their device; the others join with a room code.
+There is no dedicated game server. Unity **Netcode for GameObjects** carries the
+gameplay traffic and **Unity Relay** is the connection intermediary (NAT
+traversal / relay when a direct connection is not possible). The host is
+authoritative over gameplay.
+
+### Packages
+
+`Packages/manifest.json` now includes:
+
+- `com.unity.netcode.gameobjects` 2.0.0
+- `com.unity.transport` 2.2.1
+- `com.unity.services.relay` 1.0.5
+- `com.unity.services.authentication` 3.3.3
+- `com.unity.services.core` 1.12.5
+
+### Unity Gaming Services setup
+
+1. Create a project at <https://cloud.unity.com> (Unity Gaming Services).
+2. Enable **Authentication** (anonymous sign-in is used) and **Relay**.
+3. In the Unity Editor: `Edit → Project Settings → Services`, link the project
+   (this writes `ProjectSettings/ProjectSettings.asset`'s cloud project id and
+   the `Assets/Resources/...` UGS config). No API keys are stored in the repo.
+4. Relay is free up to the UGS free-tier bandwidth; no credentials are needed in
+   the client beyond the linked project id.
+
+### How it works
+
+- `Assets/Scripts/Multiplayer/NetSession.cs` — UGS init + anonymous sign-in,
+  Relay allocation for the host (join code = room code, `maxConnections =
+  playerCount - 1`), join by code, status/error strings.
+- `Assets/Scripts/Multiplayer/MatchConfig.cs` — a snapshot of the **existing**
+  Custom Game configuration (`MenuBrain.customPlayerCount`, `selectedMap`,
+  `customGameLegends[]`, `Database.active*`). It is not a second settings system:
+  the host configures the match on the existing Custom Game screen and the
+  snapshot is broadcast to every client, which applies it to its own `Database`
+  before `main` loads. Validation mirrors `startCustomGame` (2–4 players, a map
+  that exists for that count, at least two teams).
+- `Assets/Scripts/Multiplayer/NetLobby.cs` — IMGUI online menu, host/join
+  screens and lobby (room code, connected players, map, player count, settings,
+  Start enabled only when the slots are filled and the config is valid).
+- `Assets/Scripts/Multiplayer/NetBootstrap.cs` — creates the `NetworkManager`,
+  `UnityTransport` and `NetGameSync` at runtime, so the existing scenes are
+  untouched and single-player/hotseat never see a NetworkManager.
+- `Assets/Scripts/Multiplayer/NetGameSync.cs` — host-authoritative sync. Clients
+  send a `ServerRpc` command (purchase, move, attack, heal, buff, capture, cliff
+  attack, end turn, surrender); the host checks the sender owns the faction and
+  that it is that faction's turn, rejects duplicate/outdated commands, runs the
+  existing `MotherBrain` method, and broadcasts a `ClientRpc` that replays the
+  same call on every client with the same RNG seed.
+
+### Hooks in the existing code
+
+All hooks are guarded by `NetSession.Active`, so single-player and hotseat are
+unchanged:
+
+- `MenuBrain.OnGUI` — "Online Multiplayer" button on the main menu.
+- `MenuBrain.OpenCustomGameForOnline` — opens the existing Custom Game screen.
+- `MenuBrain.startCustomGame` — when online, publishes the config to the lobby
+  instead of loading the scene locally.
+- `MenuBrain` player-count arrows — locked while online (the host fixed the
+  count when creating the room).
+- `MotherBrain.PlayerInput` — only the player whose turn it is may act.
+- `MotherBrain.moveCommand / combat / heal / buff / capture / destroyCliff /
+  confirmPurchase / endTurn` — route through `NetGameSync.Request` when online.
+- `MotherBrain.NetPerformAction` — replays a host-validated command.
+
+### Known limitations
+
+- The code was not compiled or run in Unity in this environment (no Unity
+  editor available); it is a source-level implementation.
+- Reconnection currently holds the disconnected player's slot and notifies the
+  table; automatic re-claim of the same faction on reconnect is not implemented.
+- Hidden-unit visibility rules are unchanged: the host sends the same state to
+  all clients, so a client can see the same board the host sees.
