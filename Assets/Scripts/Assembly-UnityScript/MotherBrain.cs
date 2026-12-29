@@ -9471,6 +9471,38 @@ public class MotherBrain : MonoBehaviour
 				}
 			}
 		}
+		if (num2 == -1)
+		{
+			// Every type scored zero or less. The per-unit "already have" deductions
+			// (Gunslinger -1 per copy, Rifleman -3, ...) push the whole table negative
+			// once the AI has a few of each, so the > 0 test above finds nothing and the
+			// AI banks its money forever even though it can afford a unit and has a tile
+			// to place it. Fall back to the cheapest affordable type that still has a
+			// legal build tile (the -1000 entries are the ones already ruled out above).
+			int cheapest = int.MaxValue;
+			for (int i = 0; i < Extensions.get_length((Array)unitPrefabs); i++)
+			{
+				if (priceLists[activeFaction - 1].priority[i] <= -1000)
+				{
+					continue;
+				}
+				Unit fallbackUnit = (Unit)unitPrefabs[i].GetComponent(typeof(Unit));
+				if (fallbackUnit.legend)
+				{
+					continue;
+				}
+				int cost = (int)((float)DB.baseUnitPrices[i].price * priceLists[activeFaction - 1].priceMod[i]);
+				if (cost > money[activeFaction - 1])
+				{
+					continue;
+				}
+				if (cost < cheapest)
+				{
+					cheapest = cost;
+					num2 = i;
+				}
+			}
+		}
 		if (num2 != -1)
 		{
 			tempGO = UnityEngine.Object.Instantiate(unitPrefabs[num2]);
