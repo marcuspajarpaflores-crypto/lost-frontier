@@ -6472,7 +6472,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null)
                         {
                                 sync.Request(NetGameSync.Cmd.EndTurn, 0, 0, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
 		return new _0024endTurn_00241607(AItriggered, this).GetEnumerator();
@@ -7883,7 +7883,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null && attacker != null && defender != null && defender.myTile != null)
                         {
                                 sync.Request(NetGameSync.Cmd.Capture, defender.myTile.r, defender.myTile.c, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
 		return new _0024capture_00241617(attacker, defender, AItriggered, this).GetEnumerator();
@@ -8153,7 +8153,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null && attacker != null && defender != null && defender.myTile != null)
                         {
                                 sync.Request(NetGameSync.Cmd.Attack, defender.myTile.r, defender.myTile.c, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
                 return new _0024combat_00241627(attacker, defender, AItriggered, this).GetEnumerator();
@@ -8167,7 +8167,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null && attacker != null && defender != null && defender.myTile != null)
                         {
                                 sync.Request(NetGameSync.Cmd.Heal, defender.myTile.r, defender.myTile.c, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
                 return new _0024heal_00241652(attacker, defender, AItriggered, this).GetEnumerator();
@@ -8181,7 +8181,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null && attacker != null && defender != null && defender.myTile != null)
                         {
                                 sync.Request(NetGameSync.Cmd.Buff, defender.myTile.r, defender.myTile.c, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
                 return new _0024buff_00241664(attacker, defender, AItriggered, this).GetEnumerator();
@@ -8195,7 +8195,7 @@ public class MotherBrain : MonoBehaviour
                         if (sync != null && attacker != null && defender != null)
                         {
                                 sync.Request(NetGameSync.Cmd.CliffAttack, defender.r, defender.c, 0, 0);
-                                yield break;
+                                return NetNoOp();
                         }
                 }
 		return new _0024destroyCliff_00241644(attacker, defender, this).GetEnumerator();
@@ -11137,6 +11137,17 @@ public class MotherBrain : MonoBehaviour
         // ------------------------------------------------------------------
         // Online multiplayer (host-authoritative). See Assets/Scripts/Multiplayer.
         // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Empty coroutine used when an online command is handed to the host and
+        /// the local call must do nothing. Returning this keeps the surrounding
+        /// method a plain method (not a C# iterator), so the generated
+        /// state-machine enumerator can still be returned from it.
+        /// </summary>
+        private static IEnumerator NetNoOp()
+        {
+                yield break;
+        }
 
         /// <summary>
         /// True when the local player may act right now. In single-player and

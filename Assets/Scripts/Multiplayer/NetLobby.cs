@@ -154,9 +154,9 @@ public class NetLobby : MonoBehaviour
         }
         BuildStyles();
 
-        float w = Mathf.Min(Screen.width * 0.86f, 760f);
-        float h = Mathf.Min(Screen.height * 0.86f, 620f);
-        Rect panel = new Rect((Screen.width - w) * 0.5f, (Screen.height - h) * 0.5f, w, h);
+        float w = Mathf.Min(UnityEngine.Screen.width * 0.86f, 760f);
+        float h = Mathf.Min(UnityEngine.Screen.height * 0.86f, 620f);
+        Rect panel = new Rect((UnityEngine.Screen.width - w) * 0.5f, (UnityEngine.Screen.height - h) * 0.5f, w, h);
 
         GUI.color = Panel;
         GUI.Box(panel, GUIContent.none, boxStyle);
