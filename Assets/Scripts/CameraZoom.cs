@@ -7,6 +7,14 @@ using UnityEngine;
 /// for night). Zooming changes orthographicSize on both, clamped to a sensible
 /// range around the size the game computed for the current aspect ratio.
 ///
+/// The HUD in this game is world-space (there is no Canvas): MotherBrain places
+/// the anchor transforms (UIBottomRight, UIBottomLeft, UITopLeft, UITopRight,
+/// UIBottomMid) once in Awake with cameraLens.ViewportToWorldPoint. Changing
+/// orthographicSize moves those viewport corners in world space, so the HUD
+/// would drift and scale with the map. To keep the HUD fixed in screen space we
+/// re-place the anchors after every zoom change and counter-scale them by
+/// currentSize / baseSize.
+///
 /// Controls:
 ///   - Mouse wheel (desktop)
 ///   - Two-finger pinch (touch)
@@ -27,6 +35,22 @@ public class CameraZoom : MonoBehaviour
     private float lastPinchDistance;
     private bool pinchActive;
 
+    // HUD anchors that must stay fixed in screen space.
+    private Transform uiBottomRight;
+    private Transform uiBottomLeft;
+    private Transform uiTopLeft;
+    private Transform uiTopRight;
+    private Transform uiBottomMid;
+
+    private Vector3 uiBottomRightScale;
+    private Vector3 uiBottomLeftScale;
+    private Vector3 uiTopLeftScale;
+    private Vector3 uiTopRightScale;
+    private Vector3 uiBottomMidScale;
+
+    private bool anchorsCached;
+    private MotherBrain brain;
+
     private void Start()
     {
         if (main == null)
@@ -38,6 +62,40 @@ public class CameraZoom : MonoBehaviour
             baseSize = main.orthographicSize;
             currentSize = baseSize;
         }
+        CacheAnchors();
+    }
+
+    /// <summary>
+    /// Grab the HUD anchor transforms and their original local scales from the
+    /// MotherBrain on the same GameObject. Called once; safe to call again.
+    /// </summary>
+    private void CacheAnchors()
+    {
+        if (anchorsCached)
+        {
+            return;
+        }
+        if (brain == null)
+        {
+            brain = GetComponent<MotherBrain>();
+        }
+        if (brain == null)
+        {
+            return;
+        }
+        uiBottomRight = brain.UIBottomRight;
+        uiBottomLeft = brain.UIBottomLeft;
+        uiTopLeft = brain.UITopLeft;
+        uiTopRight = brain.UITopRight;
+        uiBottomMid = brain.UIBottomMid;
+
+        if (uiBottomRight != null) uiBottomRightScale = uiBottomRight.localScale;
+        if (uiBottomLeft != null) uiBottomLeftScale = uiBottomLeft.localScale;
+        if (uiTopLeft != null) uiTopLeftScale = uiTopLeft.localScale;
+        if (uiTopRight != null) uiTopRightScale = uiTopRight.localScale;
+        if (uiBottomMid != null) uiBottomMidScale = uiBottomMid.localScale;
+
+        anchorsCached = true;
     }
 
     private void Update()
@@ -100,6 +158,16 @@ public class CameraZoom : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        // Keep the HUD pinned to the screen even if something else changed the
+        // camera size this frame (e.g. MotherBrain's aspect-ratio setup).
+        if (main != null && baseSize > 0f)
+        {
+            KeepHudInScreenSpace();
+        }
+    }
+
     private void Apply(float size)
     {
         float min = baseSize * minFactor;
@@ -109,6 +177,59 @@ public class CameraZoom : MonoBehaviour
         if (night != null)
         {
             night.orthographicSize = currentSize;
+        }
+        KeepHudInScreenSpace();
+    }
+
+    /// <summary>
+    /// Re-place the HUD anchors at the current viewport corners and counter-scale
+    /// them so they keep the same on-screen size at any zoom level.
+    /// </summary>
+    private void KeepHudInScreenSpace()
+    {
+        if (main == null || baseSize <= 0f)
+        {
+            return;
+        }
+        CacheAnchors();
+        if (!anchorsCached)
+        {
+            return;
+        }
+
+        float scale = currentSize / baseSize;
+
+        if (uiBottomRight != null)
+        {
+            uiBottomRight.position = main.ViewportToWorldPoint(new Vector3(1f, 0f, 4f));
+            uiBottomRight.localScale = uiBottomRightScale * scale;
+        }
+        if (uiBottomLeft != null)
+        {
+            uiBottomLeft.position = main.ViewportToWorldPoint(new Vector3(0f, 0f, 3f));
+            uiBottomLeft.localScale = uiBottomLeftScale * scale;
+        }
+        if (uiTopLeft != null)
+        {
+            uiTopLeft.position = main.ViewportToWorldPoint(new Vector3(0f, 1f, 3f));
+            uiTopLeft.localScale = uiTopLeftScale * scale;
+        }
+        if (uiTopRight != null)
+        {
+            uiTopRight.position = main.ViewportToWorldPoint(new Vector3(1f, 1f, 3f));
+            uiTopRight.localScale = uiTopRightScale * scale;
+        }
+        if (uiBottomMid != null)
+        {
+            uiBottomMid.position = main.ViewportToWorldPoint(new Vector3(0.5f, 0f, 3f));
+            uiBottomMid.localScale = uiBottomMidScale * scale;
+        }
+
+        // Keep the camera's view border in sync so panning clamps still match
+        // the visible area at the new zoom level.
+        if (brain != null)
+        {
+            brain.cameraConfig();
         }
     }
 

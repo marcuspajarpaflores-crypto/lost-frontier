@@ -112,7 +112,7 @@ public static class NetSession
                 Busy = false;
                 Active = false;
                 IsHost = false;
-                SetError("Could not host: " + result.ShutdownReason);
+                SetError("Could not host: " + DescribeResult(result));
                 return false;
             }
 
@@ -132,6 +132,30 @@ public static class NetSession
             SetError("Could not host: " + e.Message);
             return false;
         }
+    }
+
+    /// <summary>
+    /// Build a diagnostic string for a failed StartGame call. Fusion puts the
+    /// real reason in ErrorMessage / StackTrace; ShutdownReason alone is often
+    /// just "Error", which is what the UI used to show.
+    /// </summary>
+    private static string DescribeResult(StartGameResult result)
+    {
+        if (result == null)
+        {
+            return "no result";
+        }
+        string text = result.ShutdownReason.ToString();
+        if (!string.IsNullOrEmpty(result.ErrorMessage))
+        {
+            text += " | " + result.ErrorMessage;
+        }
+        if (!string.IsNullOrEmpty(result.StackTrace))
+        {
+            text += " | " + result.StackTrace;
+        }
+        Debug.LogWarning("[NetSession] StartGame failed: " + text);
+        return text;
     }
 
     /// <summary>Join a room by its code (the Fusion session name).</summary>
@@ -167,7 +191,7 @@ public static class NetSession
                 Busy = false;
                 Active = false;
                 IsHost = false;
-                SetError("Could not join room " + code + ": " + result.ShutdownReason);
+                SetError("Could not join room " + code + ": " + DescribeResult(result));
                 return false;
             }
 

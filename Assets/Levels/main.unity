@@ -191184,49 +191184,51 @@ MonoBehaviour:
   - {fileID: 8749}
   unitPermissions:
   - whichUnit: 0
+    allowed: 01010101
+  - whichUnit: 1
+    allowed: 01010101
+  - whichUnit: 2
+    allowed: 01010101
+  - whichUnit: 3
+    allowed: 01010101
+  - whichUnit: 4
+    allowed: 01010101
+  - whichUnit: 5
+    allowed: 01010101
+  - whichUnit: 6
+    allowed: 01010101
+  - whichUnit: 7
+    allowed: 01010101
+  - whichUnit: 8
+    allowed: 01010101
+  - whichUnit: 9
     allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
-  - whichUnit: 0
-    allowed: 00000000
+  - whichUnit: 10
+    allowed: 01010101
+  - whichUnit: 11
+    allowed: 01010101
+  - whichUnit: 12
+    allowed: 01010101
+  - whichUnit: 13
+    allowed: 01010101
+  - whichUnit: 14
+    allowed: 01010101
+  - whichUnit: 15
+    allowed: 01010101
+  - whichUnit: 16
+    allowed: 01010101
+  - whichUnit: 17
+    allowed: 01010101
+  - whichUnit: 18
+    allowed: 01010101
+  - whichUnit: 19
+    allowed: 01010101
+  - whichUnit: 20
+    allowed: 01010101
+  - whichUnit: 30
+    allowed: 01010101
+  - whichUnit: 31
+    allowed: 01010101
   unitInfoText:
   - {fileID: 7114}
   - {fileID: 7123}
@@ -191340,8 +191342,6 @@ MonoBehaviour:
   - {fileID: 147589, guid: 48016d7298b2f964ebcf4e21d9a2a14e, type: 2}
   - {fileID: 147589, guid: 0e0a197347fe3be489b05d40803b9cd9, type: 2}
   - {fileID: 147589, guid: ba44b1bdb4d284649a6da7be9e98c296, type: 2}
-  - whichUnit: 31
-    allowed: 01010101
   unitPrefabs:
   - {fileID: 147589, guid: c83790227e172ed459d381f667e99a72, type: 2}
   - {fileID: 147589, guid: c75eb6c143cb56542a073c985e416347, type: 2}

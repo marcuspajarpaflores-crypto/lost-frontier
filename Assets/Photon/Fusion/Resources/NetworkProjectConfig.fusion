@@ -1,0 +1,20 @@
+{
+    "Simulation": {
+        "PlayerCount": 4,
+        "TickRate": 60,
+        "TickRateSelection": 0,
+        "ServerMode": 0,
+        "PeerMode": 0,
+        "InputTransferMode": 0,
+        "PhysicsMode": 0,
+        "AreaOfInterestCellSize": 0,
+        "AreaOfInterestCellGridSize": 0
+    },
+    "AssembliesToWeave": [
+        "Assembly-CSharp"
+    ],
+    "NullChecksForNetworkedProperties": true,
+    "UseSerializableDictionary": true,
+    "CheckRpcAttributeUsage": true,
+    "CheckNetworkedPropertiesBeingEmpty": true
+}

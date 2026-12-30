@@ -8762,17 +8762,31 @@ public class MotherBrain : MonoBehaviour
 			infoPanelSnakeOilArrow[1].enabled = false;
 		}
 		int num = 0;
-		Vector3 localPosition = unitPreviews[(int)theSelectedUnit.unitType].myTransform.localPosition;
-		float num2 = (localPosition.z = num);
-		Vector3 vector = (unitPreviews[(int)theSelectedUnit.unitType].myTransform.localPosition = localPosition);
-		if (theSelectedUnit.unitType == UnitType.mcgraw && theSelectedUnit.werewolfMode == WerewolfMode.nightOnly)
+		// A Legend is shown through its own unit prefab; unitPreviews[30]
+		// (UnitType.LEGEND) is the generic token slot and may be empty.
+		int previewIndex = (int)theSelectedUnit.unitType;
+		if (previewIndex == 30 && legends[activeFaction - 1] != LegendEnum.empty)
 		{
-			unitPreviews[(int)theSelectedUnit.unitType].facingDirection = FacingDirection.west;
-			unitPreviews[(int)theSelectedUnit.unitType].werewolfMode = WerewolfMode.nightOnly;
+			previewIndex = DB.legends[(int)legends[activeFaction - 1]].unitPrefab;
 		}
-		unitPreviews[(int)theSelectedUnit.unitType].faction = theSelectedUnit.faction;
-		unitPreviews[(int)theSelectedUnit.unitType].updateFacingArt();
-		unitPreviews[(int)theSelectedUnit.unitType].updateFactionArt();
+		if (previewIndex < 0 || previewIndex >= Extensions.get_length((Array)unitPreviews) || !(bool)unitPreviews[previewIndex])
+		{
+			previewIndex = -1;
+		}
+		if (previewIndex >= 0)
+		{
+			Vector3 localPosition = unitPreviews[previewIndex].myTransform.localPosition;
+			float num2 = (localPosition.z = num);
+			Vector3 vector = (unitPreviews[previewIndex].myTransform.localPosition = localPosition);
+			if (theSelectedUnit.unitType == UnitType.mcgraw && theSelectedUnit.werewolfMode == WerewolfMode.nightOnly)
+			{
+				unitPreviews[previewIndex].facingDirection = FacingDirection.west;
+				unitPreviews[previewIndex].werewolfMode = WerewolfMode.nightOnly;
+			}
+			unitPreviews[previewIndex].faction = theSelectedUnit.faction;
+			unitPreviews[previewIndex].updateFacingArt();
+			unitPreviews[previewIndex].updateFactionArt();
+		}
 		unitInfoText[0].text = theSelectedUnit.displayName;
 		unitInfoText[1].text = unitInfoText[0].text;
 		unitInfoText[2].text = "HP: " + theSelectedUnit.health.ToString() + "/100";
