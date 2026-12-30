@@ -254,7 +254,7 @@ MonoBehaviour:
   - {fileID: 19807524}
   - {fileID: 19891709}
   - {fileID: 19825385}
-  buildableUnits: 14000000070000000500000008000000060000001e000000
+  buildableUnits: 14000000070000000500000008000000060000001e0000001f000000
   myTile: {fileID: 0}
   healthBar: {fileID: 424449}
   healthBarFlash: {fileID: 21259786}

@@ -10,13 +10,40 @@ using UnityEngine;
 /// </summary>
 public static class PatchNotes
 {
-        public const string CurrentVersion = "1.1";
+        public const string CurrentVersion = "1.2";
 
         private static bool open;
         private static Vector2 scroll;
 
         private static readonly string[] Lines = new string[]
         {
+                "LOST FRONTIER 1.2",
+                "",
+                "THE FRONTIER GROWS",
+                "  - The map now answers to a pinch and a pull. Zoom in to read the",
+                "    dust on a man's boots, or pull back and take in the whole",
+                "    territory at once. The frontier is a big place; look at it",
+                "    however you like.",
+                "",
+                "  - The telegraph lines are live. Ride out with a friend and settle",
+                "    the score together - or against each other. Two guns, one",
+                "    frontier, and no sheriff to call.",
+                "",
+                "NEW UNIT - MEGA TANK",
+                "  - Rolled out of the Steamworks at $5,000, the Mega Tank is the",
+                "    heaviest thing on four treads. It grinds four tiles a turn on",
+                "    good ground and bogs down in the rough, and its plating turns",
+                "    aside nearly everything that isn't an explosive.",
+                "",
+                "  - It hits ground targets like a falling anvil and can still",
+                "    swat aircraft out of the sky - though a dedicated anti-air",
+                "    gun will always do that job better.",
+                "",
+                "  - Engineers can patch it up in the field, ten to fifteen points",
+                "    a repair. Crazy Jake's Legend now counts the Mega Tank among",
+                "    his beloved machines: its guns, its plating, its price and",
+                "    its treads all improve with his perks.",
+                "",
                 "LOST FRONTIER 1.1",
                 "",
                 "AI",

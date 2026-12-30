@@ -91145,6 +91145,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -91792,6 +91803,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -92206,6 +92228,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -94543,6 +94576,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -95490,6 +95534,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -96195,6 +96250,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -96631,6 +96697,17 @@ MonoBehaviour:
     healing: {x: 40, y: 60}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -97168,6 +97245,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -97675,6 +97763,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100

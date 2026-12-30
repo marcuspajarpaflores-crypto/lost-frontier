@@ -182,7 +182,7 @@ MonoBehaviour:
   health: 100
   buildingType: 3
   activeParticles: []
-  buildableUnits: 14000000070000000500000008000000060000001e000000
+  buildableUnits: 14000000070000000500000008000000060000001e0000001f000000
   myTile: {fileID: 0}
   healthBar: {fileID: 477035}
   healthBarFlash: {fileID: 21288124}

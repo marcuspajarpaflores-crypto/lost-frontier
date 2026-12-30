@@ -116,6 +116,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -172,6 +174,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -230,6 +234,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -286,6 +292,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: 0
     firstCinematic: 1
@@ -356,6 +364,8 @@ MonoBehaviour:
       allowed: 00010101
     - whichUnit: 30
       allowed: 00000101
+    - whichUnit: 31
+      allowed: 00000101
     storyCinematic: 10
     firstCinematic: 11
     cinematics:
@@ -425,6 +435,8 @@ MonoBehaviour:
       allowed: 00010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 23
     firstCinematic: 24
     cinematics:
@@ -489,6 +501,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 00010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 26
     firstCinematic: 27
@@ -555,6 +569,8 @@ MonoBehaviour:
       allowed: 00010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 30
     firstCinematic: 31
     cinematics:
@@ -620,6 +636,8 @@ MonoBehaviour:
       allowed: 00010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 34
     firstCinematic: 35
     cinematics:
@@ -680,6 +698,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 00000101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 37
     firstCinematic: 38
@@ -746,6 +766,8 @@ MonoBehaviour:
       allowed: 00000101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 41
     firstCinematic: 42
     cinematics:
@@ -810,6 +832,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 00000101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 45
     firstCinematic: 46
@@ -876,6 +900,8 @@ MonoBehaviour:
       allowed: 00000101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 49
     firstCinematic: 50
     cinematics:
@@ -940,6 +966,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 00000101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 53
     firstCinematic: 54
@@ -1006,6 +1034,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 57
     firstCinematic: 58
     cinematics:
@@ -1070,6 +1100,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 61
     firstCinematic: 62
@@ -1136,6 +1168,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 65
     firstCinematic: 66
     cinematics:
@@ -1200,6 +1234,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 69
     firstCinematic: 70
@@ -1266,6 +1302,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 73
     firstCinematic: 74
     cinematics:
@@ -1330,6 +1368,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 77
     firstCinematic: 78
@@ -1396,6 +1436,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 81
     firstCinematic: 82
     cinematics:
@@ -1457,6 +1499,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 84
     firstCinematic: 85
     cinematics:
@@ -1517,6 +1561,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 87
     firstCinematic: 88
@@ -1583,6 +1629,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 91
     firstCinematic: 92
     cinematics:
@@ -1643,6 +1691,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 94
     firstCinematic: 95
@@ -1705,6 +1755,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01000101
+    - whichUnit: 31
+      allowed: 01000101
     storyCinematic: 97
     firstCinematic: 98
     cinematics:
@@ -1765,6 +1817,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01000101
+    - whichUnit: 31
       allowed: 01000101
     storyCinematic: 100
     firstCinematic: 101
@@ -1827,6 +1881,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics:
@@ -1888,6 +1944,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -1944,6 +2002,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2002,6 +2062,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2058,6 +2120,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2116,6 +2180,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2172,6 +2238,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2230,6 +2298,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2286,6 +2356,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2344,6 +2416,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2400,6 +2474,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2458,6 +2534,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2514,6 +2592,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2572,6 +2652,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2628,6 +2710,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2686,6 +2770,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2742,6 +2828,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2800,6 +2888,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2856,6 +2946,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -2914,6 +3006,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -2970,6 +3064,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3028,6 +3124,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3084,6 +3182,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3142,6 +3242,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3198,6 +3300,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3256,6 +3360,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3312,6 +3418,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3370,6 +3478,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3426,6 +3536,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3484,6 +3596,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3540,6 +3654,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -3598,6 +3714,8 @@ MonoBehaviour:
       allowed: 01010101
     - whichUnit: 30
       allowed: 01010101
+    - whichUnit: 31
+      allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
     cinematics: []
@@ -3654,6 +3772,8 @@ MonoBehaviour:
     - whichUnit: 20
       allowed: 01010101
     - whichUnit: 30
+      allowed: 01010101
+    - whichUnit: 31
       allowed: 01010101
     storyCinematic: -1
     firstCinematic: -1
@@ -11299,27 +11419,39 @@ MonoBehaviour:
         buffType: 1
         power: 5
     - name: 18 - Tank power
-      description: Your Steam Tanks deal 5% more damage.
+      description: Your Steam Tanks and Mega Tanks deal 5% more damage.
       unlocked: 0
       effects:
       - effectAllUnits: 0
         effectAllHumans: 0
         globalEffect: 0
         unitType: 5
+        buffType: 0
+        power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 0
         power: 0.05
     - name: 19 - Tank power
-      description: Your Steam Tanks deal an additional 5% more damage.  (+10% total)
+      description: Your Steam Tanks and Mega Tanks deal an additional 5% more damage.  (+10% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
         effectAllHumans: 0
         globalEffect: 0
         unitType: 5
+        buffType: 0
+        power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 0
         power: 0.05
     - name: 20 - Tank power
-      description: Your Steam Tanks deal an additional 5% more damage.  (+15% total)
+      description: Your Steam Tanks and Mega Tanks deal an additional 5% more damage.  (+15% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
@@ -11328,18 +11460,30 @@ MonoBehaviour:
         unitType: 5
         buffType: 0
         power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
+        buffType: 0
+        power: 0.05
     - name: 21 - tank health
-      description: Your Steam Tanks have 5% more health.
+      description: Your Steam Tanks and Mega Tanks have 5% more health.
       unlocked: 0
       effects:
       - effectAllUnits: 0
         effectAllHumans: 0
         globalEffect: 0
         unitType: 5
+        buffType: 1
+        power: 5
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 1
         power: 5
     - name: 22 - tank health
-      description: Your Steam Tanks have an additional 5% more health.  (+10% total)
+      description: Your Steam Tanks and Mega Tanks have an additional 5% more health.  (+10% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
@@ -11348,14 +11492,26 @@ MonoBehaviour:
         unitType: 5
         buffType: 1
         power: 5
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
+        buffType: 1
+        power: 5
     - name: 23 - tank health
-      description: Your Steam Tanks have an additional 5% more health.  (+15% total)
+      description: Your Steam Tanks and Mega Tanks have an additional 5% more health.  (+15% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
         effectAllHumans: 0
         globalEffect: 0
         unitType: 5
+        buffType: 1
+        power: 5
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 1
         power: 5
     - name: 24 - engineer power
@@ -11419,7 +11575,7 @@ MonoBehaviour:
         buffType: 1
         power: 5
     - name: 30 - cheaper stuff
-      description: Your Engineers, Steam Tanks and Cannons cost 5% less to recruit.
+      description: Your Engineers, Steam Tanks, Mega Tanks and Cannons cost 5% less to recruit.
       unlocked: 0
       effects:
       - effectAllUnits: 0
@@ -11438,10 +11594,16 @@ MonoBehaviour:
         effectAllHumans: 0
         globalEffect: 1
         unitType: 4
+        buffType: 5
+        power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 1
+        unitType: 31
         buffType: 5
         power: 0.05
     - name: 31 - cheaper stuff
-      description: Your Engineers, Steam Tanks and Cannons cost an additional 5% less to recruit.  (-10% total)
+      description: Your Engineers, Steam Tanks, Mega Tanks and Cannons cost an additional 5% less to recruit.  (-10% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
@@ -11460,10 +11622,16 @@ MonoBehaviour:
         effectAllHumans: 0
         globalEffect: 1
         unitType: 4
+        buffType: 5
+        power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 1
+        unitType: 31
         buffType: 5
         power: 0.05
     - name: 32 - cheaper stuff
-      description: Your Engineers, Steam Tanks and Cannons cost an additional 5% less to recruit.  (-15% total)
+      description: Your Engineers, Steam Tanks, Mega Tanks and Cannons cost an additional 5% less to recruit.  (-15% total)
       unlocked: 0
       effects:
       - effectAllUnits: 0
@@ -11482,6 +11650,12 @@ MonoBehaviour:
         effectAllHumans: 0
         globalEffect: 1
         unitType: 4
+        buffType: 5
+        power: 0.05
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 1
+        unitType: 31
         buffType: 5
         power: 0.05
     - name: 33 - chaos damage
@@ -11537,13 +11711,19 @@ MonoBehaviour:
         buffType: 36
         power: 0.07
     - name: 37 - tank move +
-      description: '@b(Blitz)@n - Movement range of your Steam Tanks increased by 1.'
+      description: '@b(Blitz)@n - Movement range of your Steam Tanks and Mega Tanks increased by 1.'
       unlocked: 0
       effects:
       - effectAllUnits: 0
         effectAllHumans: 0
         globalEffect: 0
         unitType: 5
+        buffType: 3
+        power: 1
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 3
         power: 1
     - name: 38 - snake oil for machines
@@ -11600,6 +11780,12 @@ MonoBehaviour:
         effectAllHumans: 0
         globalEffect: 0
         unitType: 18
+        buffType: 38
+        power: 50
+      - effectAllUnits: 0
+        effectAllHumans: 0
+        globalEffect: 0
+        unitType: 31
         buffType: 38
         power: 50
     perkOrder: 06000000010000000c0000000f0000001200000015000000180000001b0000001e00000007000000020000002600000021000000230000000d000000100000001300000016000000190000001c0000000000000008000000030000001f000000250000000e0000001100000014000000170000001a0000001d00000009000000040000000b0000002200000024000000200000000a0000000500000027000000
@@ -14144,6 +14330,8 @@ MonoBehaviour:
     price: 1500
   - whichUnit: 30
     price: 1500
+  - whichUnit: 31
+    price: 5000
   victoryCondition: 0
   cloudData:
   levelUpTable: 64000000690000006e00000073000000780000007d00000082000000870000008c00000091000000960000009b000000a0000000a5000000aa000000af000000b4000000b9000000be000000c3000000c8000000cd000000d2000000d7000000dc000000e1000000e6000000eb000000f0000000f5000000fa000000ff00000004010000090100000e01000013010000180100001d0100002201000027010000

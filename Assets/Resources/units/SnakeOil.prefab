@@ -1748,6 +1748,16 @@ MonoBehaviour:
     damage: {x: 50, y: 50}
     healing: {x: 0, y: 0}
     AI_weight: 0
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
     AI_killincentive: 0
   faction: 1
   health: 100

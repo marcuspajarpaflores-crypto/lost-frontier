@@ -34,5 +34,6 @@ public enum UnitType
 	hawken = 28,
 	ghast = 29,
 	LEGEND = 30,
-	total = 31
+	megatank = 31,
+	total = 32
 }

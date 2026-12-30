@@ -188948,6 +188948,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -189636,6 +189647,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -190258,6 +190280,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -190775,6 +190808,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -191296,6 +191340,8 @@ MonoBehaviour:
   - {fileID: 147589, guid: 48016d7298b2f964ebcf4e21d9a2a14e, type: 2}
   - {fileID: 147589, guid: 0e0a197347fe3be489b05d40803b9cd9, type: 2}
   - {fileID: 147589, guid: ba44b1bdb4d284649a6da7be9e98c296, type: 2}
+  - whichUnit: 31
+    allowed: 01010101
   unitPrefabs:
   - {fileID: 147589, guid: c83790227e172ed459d381f667e99a72, type: 2}
   - {fileID: 147589, guid: c75eb6c143cb56542a073c985e416347, type: 2}
@@ -191328,6 +191374,7 @@ MonoBehaviour:
   - {fileID: 147589, guid: 11e0af74ef0772d458dc655a6342a0b7, type: 2}
   - {fileID: 147589, guid: 4a50474c8a0063d41bbf8270e5862c77, type: 2}
   - {fileID: 147589, guid: 3174ce8b5885bbb4b89295e0be76f4ff, type: 2}
+  - {fileID: 147589, guid: 5f770fd649ae4787b2348717be96e7dd, type: 2}
   priceLists:
   - priceMod:
     - 1
@@ -191361,7 +191408,8 @@ MonoBehaviour:
     - 1
     - 1
     - 1
-    priority: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    - 1
+    priority: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   - priceMod:
     - 1
     - 1
@@ -191394,7 +191442,8 @@ MonoBehaviour:
     - 1
     - 1
     - 1
-    priority: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    - 1
+    priority: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   - priceMod:
     - 1
     - 1
@@ -191427,7 +191476,8 @@ MonoBehaviour:
     - 1
     - 1
     - 1
-    priority: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    - 1
+    priority: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   - priceMod:
     - 1
     - 1
@@ -191460,7 +191510,8 @@ MonoBehaviour:
     - 1
     - 1
     - 1
-    priority: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    - 1
+    priority: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   buildPositions:
   - unitType: 0
     validTiles:
@@ -192795,6 +192846,8 @@ MonoBehaviour:
   - {fileID: 8737}
   - {fileID: 8670}
   - {fileID: 8651}
+  - {fileID: 0}
+  - {fileID: 8803}
   editorText: {fileID: 7070}
   tilePrefab: {fileID: 147589, guid: 6affe595c819409449f59ef575d110ef, type: 2}
   grid:
@@ -195752,6 +195805,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -196664,6 +196728,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -197219,6 +197294,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -197654,6 +197740,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -199144,6 +199241,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -200137,6 +200245,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -200753,6 +200872,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -201951,6 +202081,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -202427,6 +202568,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -203402,6 +203554,17 @@ MonoBehaviour:
     healing: {x: 60, y: 80}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -204297,6 +204460,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -205124,6 +205298,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -206326,6 +206511,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -206979,6 +207175,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 0
     AI_killincentive: 0
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -207428,6 +207635,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -208037,6 +208255,17 @@ MonoBehaviour:
     healing: {x: 60, y: 80}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -208677,6 +208906,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -209562,6 +209802,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -210191,6 +210442,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -210628,6 +210890,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -211176,6 +211449,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -211998,6 +212282,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 0
     AI_killincentive: 0
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -213095,6 +213390,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -213814,6 +214120,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -215178,6 +215495,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -215684,6 +216012,17 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
   faction: 1
   health: 100
   maxHealth: 100
@@ -216256,3 +216595,546 @@ MonoBehaviour:
   muzzleOrientation: 180
   effectPivot: {fileID: 0}
   effectPivot2: {fileID: 0}
+--- !u!1 &8801
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Component:
+  - 4: {fileID: 8802}
+  - 114: {fileID: 8803}
+  m_Layer: 0
+  m_Name: MegaTank
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8802
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 8801}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.87089527, y: 0.87089527, z: 0.87089527}
+  m_Children: []
+  m_Father: {fileID: 5643}
+  m_RootOrder: 30
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &8803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 8801}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567c1488a8b7c809b3de3d79494858bb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  targetMapNode: {fileID: 0}
+  fleeThreshold: 20
+  AIPriority: 1
+  snakeOilPriority: 0
+  priorityInfo:
+    basePriority: 10
+    buildPenalty: 0
+    adjustments: []
+  UIelement: 1
+  displayName: Mega Tank
+  description: The@b Mega Tank@n is the heaviest machine to roll out of a frontier @bSteamworks@n.  Nothing short of @bexplosives@n can scratch its plating.
+  AI: 0
+  state: 0
+  longRange: 0
+  canMoveAndAct: 1
+  tenacity: 0
+  alwaysFullCapturePower: 0
+  alwaysDoFullHealing: 0
+  turnDone: 0
+  DB: {fileID: 0}
+  legend: 0
+  unitType: 31
+  myTile: {fileID: 0}
+  myTransform: {fileID: 0}
+  myJiggler: {fileID: 0}
+  movementRange: 4
+  baseMovementRange: 4
+  bonusMoveAtNight: 0
+  bonusMoveDay: 0
+  bonusMovementWhileOiled: 0
+  movementSound: 2
+  movementCosts: 010000006300000063000000010000000100000001000000
+  defenseBonuses:
+  - 1
+  - 1
+  - 1
+  - 1.1
+  - 0.8
+  - 0.8
+  healOnHit: 0
+  healOnKill: 0
+  regen: 0
+  conversion: 0
+  daytimeDamageMod: 1
+  nightDamageMod: 1
+  healingMod: 1
+  minDamageModifier: 1
+  maxDamageModifier: 1
+  moneyModifier: 0
+  bonusVsHumans: 1
+  fullHealthDamageModifier: 1
+  neighborShielding: 1
+  bonusDamageAura: 1
+  buffAuraOnlyEffectsMaxDamage: 0
+  bonusSelfHeal: 0
+  counterArmor: 1
+  humanArmor: 1
+  shortRangeArmor: 1
+  longRangeArmor: 1
+  machineArmor: 1
+  monsterArmor: 1
+  extraCoverBonus: 0
+  canCapture: 1
+  preferCapture: 1
+  canAttack: 1
+  healer: 0
+  canAssistHumans: 0
+  canAssistMechanical: 0
+  canAttackCliffs: 0
+  canCounter: 1
+  isCounterable: 1
+  immuneToUndeadCounters: 0
+  immuneToSlayerCounters: 0
+  isHuman: 0
+  isMechanical: 1
+  isMonster: 0
+  ignoreEnemyUnitCollision: 0
+  ignoreEnemyBuildingCollision: 0
+  flyOverTerrain: 0
+  attackRange: {x: 1, y: 1}
+  buildPrice: 100
+  priceMod: 1
+  bountyValue: 0
+  airBountyValue: 0
+  moneyOnHit: 0
+  snakeOilTurns: 0
+  snakeOilPower: 0
+  snakeOilBaseTurns: 2
+  snakeOilBasePower: 0.1
+  snakeOilHealing: 0
+  airSuperiority: 0
+  parachutes: 0
+  multikill: 0
+  valentine: 0
+  bonusTurns: 1
+  graveyardCaptureBonus: 1
+  gatheringPower: 0
+  gatheringPowerStacks: 0
+  attackFactionArt: -1
+  attackValues:
+  - VS: 0
+    damage: {x: 105, y: 120}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 1
+    damage: {x: 115, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 2
+    damage: {x: 115, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 0.5
+    AI_killincentive: 20
+  - VS: 3
+    damage: {x: 75, y: 90}
+    healing: {x: 0, y: 0}
+    AI_weight: 1.5
+    AI_killincentive: 20
+  - VS: 4
+    damage: {x: 85, y: 100}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 5
+    damage: {x: 50, y: 60}
+    healing: {x: 0, y: 0}
+    AI_weight: 2.3
+    AI_killincentive: 20
+  - VS: 6
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 7
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 8
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 9
+    damage: {x: 90, y: 100}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 10
+    damage: {x: 65, y: 80}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 11
+    damage: {x: 110, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 12
+    damage: {x: 85, y: 100}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 13
+    damage: {x: 100, y: 115}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 14
+    damage: {x: 105, y: 120}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 15
+    damage: {x: 25, y: 35}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 16
+    damage: {x: 115, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 0.7
+    AI_killincentive: 20
+  - VS: 17
+    damage: {x: 100, y: 115}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 18
+    damage: {x: 90, y: 105}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 19
+    damage: {x: 10, y: 15}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 20
+    damage: {x: 150, y: 180}
+    healing: {x: 0, y: 0}
+    AI_weight: 0.25
+    AI_killincentive: 20
+  - VS: 21
+    damage: {x: 105, y: 120}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 22
+    damage: {x: 115, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 23
+    damage: {x: 115, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 24
+    damage: {x: 105, y: 120}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 25
+    damage: {x: 150, y: 180}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 26
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 27
+    damage: {x: 25, y: 35}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 28
+    damage: {x: 100, y: 115}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 29
+    damage: {x: 110, y: 130}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+  - VS: 30
+    damage: {x: 0, y: 0}
+    healing: {x: 0, y: 0}
+    AI_weight: 0
+    AI_killincentive: 0
+  - VS: 31
+    damage: {x: 2, y: 4}
+    healing: {x: 0, y: 0}
+    AI_weight: 1
+    AI_killincentive: 20
+
+  faction: 1
+  health: 100
+  maxHealth: 100
+  explosiveDeath: 0
+  hamedoChance: 0
+  instantKillChance: 0
+  instantHealChance: 0
+  stealMachines: 0
+  snakeOilOnHeal: 0
+  transformEffect: {fileID: 0}
+  werewolfMode: 0
+  buildsAt: 3
+  facings:
+  - facingDirection: 0
+    werewolfCutoff: -1
+    renderers:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    animator:
+    - {fileID: 0}
+    myTransform:
+    - {fileID: 0}
+    artSets:
+    - sprites:
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+    attackAnimation: 13
+    particles:
+    - {fileID: 0}
+    - {fileID: 0}
+  - facingDirection: 1
+    werewolfCutoff: -1
+    renderers:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    animator:
+    - {fileID: 0}
+    myTransform:
+    - {fileID: 0}
+    artSets:
+    - sprites:
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+    attackAnimation: 14
+    particles:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - facingDirection: 3
+    werewolfCutoff: -1
+    renderers:
+    - {fileID: 7466}
+    - {fileID: 8475}
+    - {fileID: 8610}
+    - {fileID: 7629}
+    - {fileID: 7753}
+    - {fileID: 7295}
+    - {fileID: 8265}
+    animator:
+    - {fileID: 7003}
+    myTransform:
+    - {fileID: 5347}
+    artSets:
+    - sprites:
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+      - {fileID: 21300000, guid: e92d0821ca6e42099ff668aab000f4d1, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+      - {fileID: 21300000, guid: 59198b3603904d55a0dd18391d87e604, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+      - {fileID: 21300000, guid: 8cbadaa6979a4d9cbc57570bd82bb5ca, type: 2}
+    - sprites:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+    attackAnimation: 12
+    particles:
+    - {fileID: 0}
+    - {fileID: 0}
+  facingDirection: 3
+  restPoseAfterAttack: 0
+  dontFlip: 0
+  vampireTransformEffect: -1
+  vampireTransformSound: -1
+  restingFacing: 3
+  animationPath:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  movementParticles:
+  - {fileID: 0}
+  - {fileID: 0}
+  healthBarRenderers:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  healthBarRed:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+  healthBarBlue:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+  healthBarGreen:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+  healthBarYellow:
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+      - {fileID: 21300000, guid: 5a071ebc79eb42b899f9a664addcfb1e, type: 2}
+  tileOfOrigin: {fileID: 0}
+  moveToTile: {fileID: 0}
+  walkingPath: 0
+  healthBar: {fileID: 0}
+  healthBarFlash: {fileID: 0}
+  healthBarDeficit: {fileID: 0}
+  minPotential: 0
+  maxPotential: 0
+  defending: 0
