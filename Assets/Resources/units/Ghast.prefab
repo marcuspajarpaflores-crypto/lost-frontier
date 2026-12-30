@@ -1130,7 +1130,6 @@ MonoBehaviour:
     healing: {x: 0, y: 0}
     AI_weight: 1
     AI_killincentive: 20
-    AI_killincentive: 20
   faction: 1
   health: 100
   maxHealth: 100

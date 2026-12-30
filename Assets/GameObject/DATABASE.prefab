@@ -11227,7 +11227,7 @@ MonoBehaviour:
     lastPlayedStoryMission: 0
     lastPlayedChallengeMission: 0
     unitPrefab: 25
-    description: '@b"Crazy"@n Jake Jacobs is a lunatic with an unnatural fascination with machines and explosives.  This gives him superior@b Cannons, Steam Tanks and Engineers,@n but few friends.'
+    description: '@b"Crazy"@n Jake Jacobs is a lunatic with an unnatural fascination with machines and explosives.  This gives him superior@b Cannons, Steam Tanks, Mega Tanks and Engineers,@n but few friends.'
     portrait: 4
     music: Music/crazyjake
     musicVolumeAdjust: 0.35
