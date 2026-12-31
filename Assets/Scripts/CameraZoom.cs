@@ -158,16 +158,6 @@ public class CameraZoom : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
-    {
-        // Keep the HUD pinned to the screen even if something else changed the
-        // camera size this frame (e.g. MotherBrain's aspect-ratio setup).
-        if (main != null && baseSize > 0f)
-        {
-            KeepHudInScreenSpace();
-        }
-    }
-
     private void Apply(float size)
     {
         float min = baseSize * minFactor;
@@ -178,6 +168,10 @@ public class CameraZoom : MonoBehaviour
         {
             night.orthographicSize = currentSize;
         }
+        // Only touch the HUD when the zoom actually changed. Re-placing the
+        // world-space anchors every frame fought MotherBrain's own camera
+        // clamp and left the whole HUD off-screen (black screen, only the
+        // OnGUI +/- buttons visible).
         KeepHudInScreenSpace();
     }
 
@@ -193,6 +187,13 @@ public class CameraZoom : MonoBehaviour
         }
         CacheAnchors();
         if (!anchorsCached)
+        {
+            return;
+        }
+
+        // At the default zoom the HUD is already where MotherBrain put it in
+        // Awake; touching it here would only risk moving it off-screen.
+        if (Mathf.Abs(currentSize - baseSize) < 0.0001f)
         {
             return;
         }
@@ -225,12 +226,6 @@ public class CameraZoom : MonoBehaviour
             uiBottomMid.localScale = uiBottomMidScale * scale;
         }
 
-        // Keep the camera's view border in sync so panning clamps still match
-        // the visible area at the new zoom level.
-        if (brain != null)
-        {
-            brain.cameraConfig();
-        }
     }
 
     private void OnGUI()
