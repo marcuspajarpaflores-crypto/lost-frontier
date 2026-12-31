@@ -2103,7 +2103,14 @@ public class MotherBrain : MonoBehaviour
 							if (_0024whichPreview_00241690 == 30)
 							{
 								_0024activeLegend_00241691 = _0024self__00241703.legends[_0024self__00241703.activeFaction - 1];
-								_0024whichPreview_00241690 = _0024self__00241703.DB.legends[(int)_0024activeLegend_00241691].unitPrefab;
+								if ((int)_0024activeLegend_00241691 < 0 || (int)_0024activeLegend_00241691 >= Extensions.get_length((Array)_0024self__00241703.DB.legends))
+								{
+									_0024havePermission_00241688 = false;
+								}
+								else
+								{
+									_0024whichPreview_00241690 = _0024self__00241703.DB.legends[(int)_0024activeLegend_00241691].unitPrefab;
+								}
 								if (_0024whichBuilding_00241702.buildingType != _0024self__00241703.unitPreviews[_0024whichPreview_00241690].buildsAt)
 								{
 									_0024havePermission_00241688 = false;
@@ -3499,6 +3506,22 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void Awake()
 	{
+		// Any exception during map setup used to abort the rest of Awake
+		// silently: the fader stayed black and only the IMGUI zoom buttons
+		// were drawn. Log it and keep going so the failure is visible.
+		try
+		{
+			AwakeInner();
+		}
+		catch (Exception ex)
+		{
+			Debug.LogException(ex);
+			MonoBehaviour.print("[MotherBrain] Awake failed: " + ex);
+		}
+	}
+
+	public virtual void AwakeInner()
+	{
 		if ((bool)GameObject.Find("DATABASE"))
 		{
 			DB = (Database)GameObject.Find("DATABASE").GetComponent(typeof(Database));
@@ -3594,6 +3617,19 @@ public class MotherBrain : MonoBehaviour
 	}
 
 	public virtual void loadMap(int whichMap, bool suspendedMap)
+	{
+		try
+		{
+			loadMapInner(whichMap, suspendedMap);
+		}
+		catch (Exception ex)
+		{
+			Debug.LogException(ex);
+			MonoBehaviour.print("[MotherBrain] loadMap failed: " + ex);
+		}
+	}
+
+	public virtual void loadMapInner(int whichMap, bool suspendedMap)
 	{
 		string[] array;
 		string[] array2;
@@ -3725,7 +3761,11 @@ public class MotherBrain : MonoBehaviour
 				int num10 = UnityBuiltins.parseInt(array2[i + 3]);
 				if (num9 == 30 && !editorMode)
 				{
-					num9 = DB.legends[(int)legends[num10 - 1]].unitPrefab;
+					int legendIdx = (int)legends[num10 - 1];
+					if (legendIdx >= 0 && legendIdx < Extensions.get_length((Array)DB.legends))
+					{
+						num9 = DB.legends[legendIdx].unitPrefab;
+					}
 				}
 				tempGO = UnityEngine.Object.Instantiate(unitPrefabs[num9]);
 				Unit unit = (Unit)tempGO.GetComponent(typeof(Unit));
@@ -11076,6 +11116,10 @@ public class MotherBrain : MonoBehaviour
 
 	public virtual void addBuildPosition(Tile theTile, UnitType unitType)
 	{
+		if ((int)unitType < 0 || (int)unitType >= Extensions.get_length((Array)buildPositions))
+		{
+			return;
+		}
 		for (int i = 0; i < Extensions.get_length((Array)buildPositions[(int)unitType].validTiles); i++)
 		{
 			if (buildPositions[(int)unitType].validTiles[i] == null)
